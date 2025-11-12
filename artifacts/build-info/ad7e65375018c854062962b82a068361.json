@@ -1,0 +1,1822 @@
+{
+	"id": "ad7e65375018c854062962b82a068361",
+	"_format": "hh-sol-build-info-1",
+	"solcVersion": "0.8.30",
+	"solcLongVersion": "0.8.30+commit.73712a01",
+	"input": {
+		"language": "Solidity",
+		"settings": {
+			"optimizer": {
+				"enabled": true,
+				"runs": 200
+			},
+			"outputSelection": {
+				"*": {
+					"": [
+						"ast"
+					],
+					"*": [
+						"abi",
+						"metadata",
+						"devdoc",
+						"userdoc",
+						"storageLayout",
+						"evm.legacyAssembly",
+						"evm.bytecode",
+						"evm.deployedBytecode",
+						"evm.methodIdentifiers",
+						"evm.gasEstimates",
+						"evm.assembly"
+					]
+				}
+			},
+			"remappings": []
+		},
+		"sources": {
+			"contracts/interfaces/IERC20Metadata.sol": {
+				"content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\n\r\nimport \"./IERC20.sol\";\r\n\r\n/**\r\n * @title IERC20Metadata\r\n * @dev ERC20通证的可选元数据接口\r\n * 遵循EIP-20标准扩展\r\n */\r\ninterface IERC20Metadata is IERC20 {\r\n    /**\r\n     * @dev 返回通证的名称\r\n     */\r\n    function name() external view returns (string memory);\r\n\r\n    /**\r\n     * @dev 返回通证的符号\r\n     */\r\n    function symbol() external view returns (string memory);\r\n\r\n    /**\r\n     * @dev 返回通证使用的小数位数\r\n     */\r\n    function decimals() external view returns (uint8);\r\n}"
+			},
+			"contracts/interfaces/IERC20.sol": {
+				"content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\n\r\n/**\r\n * @title IERC20\r\n * @dev ERC20标准接口，遵循EIP-20标准\r\n * 来源：https://eips.ethereum.org/EIPS/eip-20\r\n */\r\ninterface IERC20 {\r\n    /**\r\n     * @dev 当通证从`from`账户转移到`to`账户时触发\r\n     */\r\n    event Transfer(address indexed from, address indexed to, uint256 value);\r\n\r\n    /**\r\n     * @dev 当`spender`获得`owner`的通证授权时触发\r\n     * `value`是新的授权额度\r\n     */\r\n    event Approval(address indexed owner, address indexed spender, uint256 value);\r\n\r\n    /**\r\n     * @dev 返回通证的总供应量\r\n     */\r\n    function totalSupply() external view returns (uint256);\r\n\r\n    /**\r\n     * @dev 返回`account`账户持有的通证数量\r\n     */\r\n    function balanceOf(address account) external view returns (uint256);\r\n\r\n    /**\r\n     * @dev 将`amount`通证从调用者账户转移到`to`账户\r\n     * 返回一个布尔值表示操作是否成功\r\n     * 触发 {Transfer} 事件\r\n     */\r\n    function transfer(address to, uint256 amount) external returns (bool);\r\n\r\n    /**\r\n     * @dev 返回`spender`代表`owner`花费的通证剩余额度\r\n     * 默认值为0\r\n     * 当调用 {approve} 或 {transferFrom} 时此值会改变\r\n     */\r\n    function allowance(address owner, address spender) external view returns (uint256);\r\n\r\n    /**\r\n     * @dev 将`amount`通证授权给`spender`使用\r\n     * 返回一个布尔值表示操作是否成功\r\n     * 触发 {Approval} 事件\r\n     */\r\n    function approve(address spender, uint256 amount) external returns (bool);\r\n\r\n    /**\r\n     * @dev 使用授权机制从`from`账户转移`amount`通证到`to`账户\r\n     * 然后从调用者的授权额度中扣除`amount`\r\n     * 返回一个布尔值表示操作是否成功\r\n     * 触发 {Transfer} 事件\r\n     */\r\n    function transferFrom(address from, address to, uint256 amount) external returns (bool);\r\n}"
+			}
+		}
+	},
+	"output": {
+		"contracts": {
+			"contracts/interfaces/IERC20.sol": {
+				"IERC20": {
+					"abi": [
+						{
+							"anonymous": false,
+							"inputs": [
+								{
+									"indexed": true,
+									"internalType": "address",
+									"name": "owner",
+									"type": "address"
+								},
+								{
+									"indexed": true,
+									"internalType": "address",
+									"name": "spender",
+									"type": "address"
+								},
+								{
+									"indexed": false,
+									"internalType": "uint256",
+									"name": "value",
+									"type": "uint256"
+								}
+							],
+							"name": "Approval",
+							"type": "event"
+						},
+						{
+							"anonymous": false,
+							"inputs": [
+								{
+									"indexed": true,
+									"internalType": "address",
+									"name": "from",
+									"type": "address"
+								},
+								{
+									"indexed": true,
+									"internalType": "address",
+									"name": "to",
+									"type": "address"
+								},
+								{
+									"indexed": false,
+									"internalType": "uint256",
+									"name": "value",
+									"type": "uint256"
+								}
+							],
+							"name": "Transfer",
+							"type": "event"
+						},
+						{
+							"inputs": [
+								{
+									"internalType": "address",
+									"name": "owner",
+									"type": "address"
+								},
+								{
+									"internalType": "address",
+									"name": "spender",
+									"type": "address"
+								}
+							],
+							"name": "allowance",
+							"outputs": [
+								{
+									"internalType": "uint256",
+									"name": "",
+									"type": "uint256"
+								}
+							],
+							"stateMutability": "view",
+							"type": "function"
+						},
+						{
+							"inputs": [
+								{
+									"internalType": "address",
+									"name": "spender",
+									"type": "address"
+								},
+								{
+									"internalType": "uint256",
+									"name": "amount",
+									"type": "uint256"
+								}
+							],
+							"name": "approve",
+							"outputs": [
+								{
+									"internalType": "bool",
+									"name": "",
+									"type": "bool"
+								}
+							],
+							"stateMutability": "nonpayable",
+							"type": "function"
+						},
+						{
+							"inputs": [
+								{
+									"internalType": "address",
+									"name": "account",
+									"type": "address"
+								}
+							],
+							"name": "balanceOf",
+							"outputs": [
+								{
+									"internalType": "uint256",
+									"name": "",
+									"type": "uint256"
+								}
+							],
+							"stateMutability": "view",
+							"type": "function"
+						},
+						{
+							"inputs": [],
+							"name": "totalSupply",
+							"outputs": [
+								{
+									"internalType": "uint256",
+									"name": "",
+									"type": "uint256"
+								}
+							],
+							"stateMutability": "view",
+							"type": "function"
+						},
+						{
+							"inputs": [
+								{
+									"internalType": "address",
+									"name": "to",
+									"type": "address"
+								},
+								{
+									"internalType": "uint256",
+									"name": "amount",
+									"type": "uint256"
+								}
+							],
+							"name": "transfer",
+							"outputs": [
+								{
+									"internalType": "bool",
+									"name": "",
+									"type": "bool"
+								}
+							],
+							"stateMutability": "nonpayable",
+							"type": "function"
+						},
+						{
+							"inputs": [
+								{
+									"internalType": "address",
+									"name": "from",
+									"type": "address"
+								},
+								{
+									"internalType": "address",
+									"name": "to",
+									"type": "address"
+								},
+								{
+									"internalType": "uint256",
+									"name": "amount",
+									"type": "uint256"
+								}
+							],
+							"name": "transferFrom",
+							"outputs": [
+								{
+									"internalType": "bool",
+									"name": "",
+									"type": "bool"
+								}
+							],
+							"stateMutability": "nonpayable",
+							"type": "function"
+						}
+					],
+					"devdoc": {
+						"details": "ERC20标准接口，遵循EIP-20标准 来源：https://eips.ethereum.org/EIPS/eip-20",
+						"events": {
+							"Approval(address,address,uint256)": {
+								"details": "当`spender`获得`owner`的通证授权时触发 `value`是新的授权额度"
+							},
+							"Transfer(address,address,uint256)": {
+								"details": "当通证从`from`账户转移到`to`账户时触发"
+							}
+						},
+						"kind": "dev",
+						"methods": {
+							"allowance(address,address)": {
+								"details": "返回`spender`代表`owner`花费的通证剩余额度 默认值为0 当调用 {approve} 或 {transferFrom} 时此值会改变"
+							},
+							"approve(address,uint256)": {
+								"details": "将`amount`通证授权给`spender`使用 返回一个布尔值表示操作是否成功 触发 {Approval} 事件"
+							},
+							"balanceOf(address)": {
+								"details": "返回`account`账户持有的通证数量"
+							},
+							"totalSupply()": {
+								"details": "返回通证的总供应量"
+							},
+							"transfer(address,uint256)": {
+								"details": "将`amount`通证从调用者账户转移到`to`账户 返回一个布尔值表示操作是否成功 触发 {Transfer} 事件"
+							},
+							"transferFrom(address,address,uint256)": {
+								"details": "使用授权机制从`from`账户转移`amount`通证到`to`账户 然后从调用者的授权额度中扣除`amount` 返回一个布尔值表示操作是否成功 触发 {Transfer} 事件"
+							}
+						},
+						"title": "IERC20",
+						"version": 1
+					},
+					"evm": {
+						"assembly": "",
+						"bytecode": {
+							"functionDebugData": {},
+							"generatedSources": [],
+							"linkReferences": {},
+							"object": "",
+							"opcodes": "",
+							"sourceMap": ""
+						},
+						"deployedBytecode": {
+							"functionDebugData": {},
+							"generatedSources": [],
+							"immutableReferences": {},
+							"linkReferences": {},
+							"object": "",
+							"opcodes": "",
+							"sourceMap": ""
+						},
+						"gasEstimates": null,
+						"legacyAssembly": null,
+						"methodIdentifiers": {
+							"allowance(address,address)": "dd62ed3e",
+							"approve(address,uint256)": "095ea7b3",
+							"balanceOf(address)": "70a08231",
+							"totalSupply()": "18160ddd",
+							"transfer(address,uint256)": "a9059cbb",
+							"transferFrom(address,address,uint256)": "23b872dd"
+						}
+					},
+					"metadata": "{\"compiler\":{\"version\":\"0.8.30+commit.73712a01\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"owner\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"spender\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"Approval\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"from\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"Transfer\",\"type\":\"event\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"owner\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"spender\",\"type\":\"address\"}],\"name\":\"allowance\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"spender\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"approve\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"balanceOf\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"totalSupply\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"transfer\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"from\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"transferFrom\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"details\":\"ERC20\\u6807\\u51c6\\u63a5\\u53e3\\uff0c\\u9075\\u5faaEIP-20\\u6807\\u51c6 \\u6765\\u6e90\\uff1ahttps://eips.ethereum.org/EIPS/eip-20\",\"events\":{\"Approval(address,address,uint256)\":{\"details\":\"\\u5f53`spender`\\u83b7\\u5f97`owner`\\u7684\\u901a\\u8bc1\\u6388\\u6743\\u65f6\\u89e6\\u53d1 `value`\\u662f\\u65b0\\u7684\\u6388\\u6743\\u989d\\u5ea6\"},\"Transfer(address,address,uint256)\":{\"details\":\"\\u5f53\\u901a\\u8bc1\\u4ece`from`\\u8d26\\u6237\\u8f6c\\u79fb\\u5230`to`\\u8d26\\u6237\\u65f6\\u89e6\\u53d1\"}},\"kind\":\"dev\",\"methods\":{\"allowance(address,address)\":{\"details\":\"\\u8fd4\\u56de`spender`\\u4ee3\\u8868`owner`\\u82b1\\u8d39\\u7684\\u901a\\u8bc1\\u5269\\u4f59\\u989d\\u5ea6 \\u9ed8\\u8ba4\\u503c\\u4e3a0 \\u5f53\\u8c03\\u7528 {approve} \\u6216 {transferFrom} \\u65f6\\u6b64\\u503c\\u4f1a\\u6539\\u53d8\"},\"approve(address,uint256)\":{\"details\":\"\\u5c06`amount`\\u901a\\u8bc1\\u6388\\u6743\\u7ed9`spender`\\u4f7f\\u7528 \\u8fd4\\u56de\\u4e00\\u4e2a\\u5e03\\u5c14\\u503c\\u8868\\u793a\\u64cd\\u4f5c\\u662f\\u5426\\u6210\\u529f \\u89e6\\u53d1 {Approval} \\u4e8b\\u4ef6\"},\"balanceOf(address)\":{\"details\":\"\\u8fd4\\u56de`account`\\u8d26\\u6237\\u6301\\u6709\\u7684\\u901a\\u8bc1\\u6570\\u91cf\"},\"totalSupply()\":{\"details\":\"\\u8fd4\\u56de\\u901a\\u8bc1\\u7684\\u603b\\u4f9b\\u5e94\\u91cf\"},\"transfer(address,uint256)\":{\"details\":\"\\u5c06`amount`\\u901a\\u8bc1\\u4ece\\u8c03\\u7528\\u8005\\u8d26\\u6237\\u8f6c\\u79fb\\u5230`to`\\u8d26\\u6237 \\u8fd4\\u56de\\u4e00\\u4e2a\\u5e03\\u5c14\\u503c\\u8868\\u793a\\u64cd\\u4f5c\\u662f\\u5426\\u6210\\u529f \\u89e6\\u53d1 {Transfer} \\u4e8b\\u4ef6\"},\"transferFrom(address,address,uint256)\":{\"details\":\"\\u4f7f\\u7528\\u6388\\u6743\\u673a\\u5236\\u4ece`from`\\u8d26\\u6237\\u8f6c\\u79fb`amount`\\u901a\\u8bc1\\u5230`to`\\u8d26\\u6237 \\u7136\\u540e\\u4ece\\u8c03\\u7528\\u8005\\u7684\\u6388\\u6743\\u989d\\u5ea6\\u4e2d\\u6263\\u9664`amount` \\u8fd4\\u56de\\u4e00\\u4e2a\\u5e03\\u5c14\\u503c\\u8868\\u793a\\u64cd\\u4f5c\\u662f\\u5426\\u6210\\u529f \\u89e6\\u53d1 {Transfer} \\u4e8b\\u4ef6\"}},\"title\":\"IERC20\",\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/interfaces/IERC20.sol\":\"IERC20\"},\"evmVersion\":\"prague\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\"},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[]},\"sources\":{\"contracts/interfaces/IERC20.sol\":{\"keccak256\":\"0x40e108373df9c4de284a2a484bb0013fc8cd8c36c6109ab6618c5ad7229fc9cc\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://65de327cf43243ef170d63b33c9297f14f00178a458014b9c1a83fd824b94df3\",\"dweb:/ipfs/QmNs5bNnbmK8QL8C9QSfkmjJT2iawsTQ8yHCwSPFKZtQjh\"]}},\"version\":1}",
+					"storageLayout": {
+						"storage": [],
+						"types": null
+					},
+					"userdoc": {
+						"kind": "user",
+						"methods": {},
+						"version": 1
+					}
+				}
+			},
+			"contracts/interfaces/IERC20Metadata.sol": {
+				"IERC20Metadata": {
+					"abi": [
+						{
+							"anonymous": false,
+							"inputs": [
+								{
+									"indexed": true,
+									"internalType": "address",
+									"name": "owner",
+									"type": "address"
+								},
+								{
+									"indexed": true,
+									"internalType": "address",
+									"name": "spender",
+									"type": "address"
+								},
+								{
+									"indexed": false,
+									"internalType": "uint256",
+									"name": "value",
+									"type": "uint256"
+								}
+							],
+							"name": "Approval",
+							"type": "event"
+						},
+						{
+							"anonymous": false,
+							"inputs": [
+								{
+									"indexed": true,
+									"internalType": "address",
+									"name": "from",
+									"type": "address"
+								},
+								{
+									"indexed": true,
+									"internalType": "address",
+									"name": "to",
+									"type": "address"
+								},
+								{
+									"indexed": false,
+									"internalType": "uint256",
+									"name": "value",
+									"type": "uint256"
+								}
+							],
+							"name": "Transfer",
+							"type": "event"
+						},
+						{
+							"inputs": [
+								{
+									"internalType": "address",
+									"name": "owner",
+									"type": "address"
+								},
+								{
+									"internalType": "address",
+									"name": "spender",
+									"type": "address"
+								}
+							],
+							"name": "allowance",
+							"outputs": [
+								{
+									"internalType": "uint256",
+									"name": "",
+									"type": "uint256"
+								}
+							],
+							"stateMutability": "view",
+							"type": "function"
+						},
+						{
+							"inputs": [
+								{
+									"internalType": "address",
+									"name": "spender",
+									"type": "address"
+								},
+								{
+									"internalType": "uint256",
+									"name": "amount",
+									"type": "uint256"
+								}
+							],
+							"name": "approve",
+							"outputs": [
+								{
+									"internalType": "bool",
+									"name": "",
+									"type": "bool"
+								}
+							],
+							"stateMutability": "nonpayable",
+							"type": "function"
+						},
+						{
+							"inputs": [
+								{
+									"internalType": "address",
+									"name": "account",
+									"type": "address"
+								}
+							],
+							"name": "balanceOf",
+							"outputs": [
+								{
+									"internalType": "uint256",
+									"name": "",
+									"type": "uint256"
+								}
+							],
+							"stateMutability": "view",
+							"type": "function"
+						},
+						{
+							"inputs": [],
+							"name": "decimals",
+							"outputs": [
+								{
+									"internalType": "uint8",
+									"name": "",
+									"type": "uint8"
+								}
+							],
+							"stateMutability": "view",
+							"type": "function"
+						},
+						{
+							"inputs": [],
+							"name": "name",
+							"outputs": [
+								{
+									"internalType": "string",
+									"name": "",
+									"type": "string"
+								}
+							],
+							"stateMutability": "view",
+							"type": "function"
+						},
+						{
+							"inputs": [],
+							"name": "symbol",
+							"outputs": [
+								{
+									"internalType": "string",
+									"name": "",
+									"type": "string"
+								}
+							],
+							"stateMutability": "view",
+							"type": "function"
+						},
+						{
+							"inputs": [],
+							"name": "totalSupply",
+							"outputs": [
+								{
+									"internalType": "uint256",
+									"name": "",
+									"type": "uint256"
+								}
+							],
+							"stateMutability": "view",
+							"type": "function"
+						},
+						{
+							"inputs": [
+								{
+									"internalType": "address",
+									"name": "to",
+									"type": "address"
+								},
+								{
+									"internalType": "uint256",
+									"name": "amount",
+									"type": "uint256"
+								}
+							],
+							"name": "transfer",
+							"outputs": [
+								{
+									"internalType": "bool",
+									"name": "",
+									"type": "bool"
+								}
+							],
+							"stateMutability": "nonpayable",
+							"type": "function"
+						},
+						{
+							"inputs": [
+								{
+									"internalType": "address",
+									"name": "from",
+									"type": "address"
+								},
+								{
+									"internalType": "address",
+									"name": "to",
+									"type": "address"
+								},
+								{
+									"internalType": "uint256",
+									"name": "amount",
+									"type": "uint256"
+								}
+							],
+							"name": "transferFrom",
+							"outputs": [
+								{
+									"internalType": "bool",
+									"name": "",
+									"type": "bool"
+								}
+							],
+							"stateMutability": "nonpayable",
+							"type": "function"
+						}
+					],
+					"devdoc": {
+						"details": "ERC20通证的可选元数据接口 遵循EIP-20标准扩展",
+						"events": {
+							"Approval(address,address,uint256)": {
+								"details": "当`spender`获得`owner`的通证授权时触发 `value`是新的授权额度"
+							},
+							"Transfer(address,address,uint256)": {
+								"details": "当通证从`from`账户转移到`to`账户时触发"
+							}
+						},
+						"kind": "dev",
+						"methods": {
+							"allowance(address,address)": {
+								"details": "返回`spender`代表`owner`花费的通证剩余额度 默认值为0 当调用 {approve} 或 {transferFrom} 时此值会改变"
+							},
+							"approve(address,uint256)": {
+								"details": "将`amount`通证授权给`spender`使用 返回一个布尔值表示操作是否成功 触发 {Approval} 事件"
+							},
+							"balanceOf(address)": {
+								"details": "返回`account`账户持有的通证数量"
+							},
+							"decimals()": {
+								"details": "返回通证使用的小数位数"
+							},
+							"name()": {
+								"details": "返回通证的名称"
+							},
+							"symbol()": {
+								"details": "返回通证的符号"
+							},
+							"totalSupply()": {
+								"details": "返回通证的总供应量"
+							},
+							"transfer(address,uint256)": {
+								"details": "将`amount`通证从调用者账户转移到`to`账户 返回一个布尔值表示操作是否成功 触发 {Transfer} 事件"
+							},
+							"transferFrom(address,address,uint256)": {
+								"details": "使用授权机制从`from`账户转移`amount`通证到`to`账户 然后从调用者的授权额度中扣除`amount` 返回一个布尔值表示操作是否成功 触发 {Transfer} 事件"
+							}
+						},
+						"title": "IERC20Metadata",
+						"version": 1
+					},
+					"evm": {
+						"assembly": "",
+						"bytecode": {
+							"functionDebugData": {},
+							"generatedSources": [],
+							"linkReferences": {},
+							"object": "",
+							"opcodes": "",
+							"sourceMap": ""
+						},
+						"deployedBytecode": {
+							"functionDebugData": {},
+							"generatedSources": [],
+							"immutableReferences": {},
+							"linkReferences": {},
+							"object": "",
+							"opcodes": "",
+							"sourceMap": ""
+						},
+						"gasEstimates": null,
+						"legacyAssembly": null,
+						"methodIdentifiers": {
+							"allowance(address,address)": "dd62ed3e",
+							"approve(address,uint256)": "095ea7b3",
+							"balanceOf(address)": "70a08231",
+							"decimals()": "313ce567",
+							"name()": "06fdde03",
+							"symbol()": "95d89b41",
+							"totalSupply()": "18160ddd",
+							"transfer(address,uint256)": "a9059cbb",
+							"transferFrom(address,address,uint256)": "23b872dd"
+						}
+					},
+					"metadata": "{\"compiler\":{\"version\":\"0.8.30+commit.73712a01\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"owner\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"spender\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"Approval\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"from\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"value\",\"type\":\"uint256\"}],\"name\":\"Transfer\",\"type\":\"event\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"owner\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"spender\",\"type\":\"address\"}],\"name\":\"allowance\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"spender\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"approve\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"balanceOf\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"decimals\",\"outputs\":[{\"internalType\":\"uint8\",\"name\":\"\",\"type\":\"uint8\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"name\",\"outputs\":[{\"internalType\":\"string\",\"name\":\"\",\"type\":\"string\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"symbol\",\"outputs\":[{\"internalType\":\"string\",\"name\":\"\",\"type\":\"string\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"totalSupply\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"transfer\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"from\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"transferFrom\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"details\":\"ERC20\\u901a\\u8bc1\\u7684\\u53ef\\u9009\\u5143\\u6570\\u636e\\u63a5\\u53e3 \\u9075\\u5faaEIP-20\\u6807\\u51c6\\u6269\\u5c55\",\"events\":{\"Approval(address,address,uint256)\":{\"details\":\"\\u5f53`spender`\\u83b7\\u5f97`owner`\\u7684\\u901a\\u8bc1\\u6388\\u6743\\u65f6\\u89e6\\u53d1 `value`\\u662f\\u65b0\\u7684\\u6388\\u6743\\u989d\\u5ea6\"},\"Transfer(address,address,uint256)\":{\"details\":\"\\u5f53\\u901a\\u8bc1\\u4ece`from`\\u8d26\\u6237\\u8f6c\\u79fb\\u5230`to`\\u8d26\\u6237\\u65f6\\u89e6\\u53d1\"}},\"kind\":\"dev\",\"methods\":{\"allowance(address,address)\":{\"details\":\"\\u8fd4\\u56de`spender`\\u4ee3\\u8868`owner`\\u82b1\\u8d39\\u7684\\u901a\\u8bc1\\u5269\\u4f59\\u989d\\u5ea6 \\u9ed8\\u8ba4\\u503c\\u4e3a0 \\u5f53\\u8c03\\u7528 {approve} \\u6216 {transferFrom} \\u65f6\\u6b64\\u503c\\u4f1a\\u6539\\u53d8\"},\"approve(address,uint256)\":{\"details\":\"\\u5c06`amount`\\u901a\\u8bc1\\u6388\\u6743\\u7ed9`spender`\\u4f7f\\u7528 \\u8fd4\\u56de\\u4e00\\u4e2a\\u5e03\\u5c14\\u503c\\u8868\\u793a\\u64cd\\u4f5c\\u662f\\u5426\\u6210\\u529f \\u89e6\\u53d1 {Approval} \\u4e8b\\u4ef6\"},\"balanceOf(address)\":{\"details\":\"\\u8fd4\\u56de`account`\\u8d26\\u6237\\u6301\\u6709\\u7684\\u901a\\u8bc1\\u6570\\u91cf\"},\"decimals()\":{\"details\":\"\\u8fd4\\u56de\\u901a\\u8bc1\\u4f7f\\u7528\\u7684\\u5c0f\\u6570\\u4f4d\\u6570\"},\"name()\":{\"details\":\"\\u8fd4\\u56de\\u901a\\u8bc1\\u7684\\u540d\\u79f0\"},\"symbol()\":{\"details\":\"\\u8fd4\\u56de\\u901a\\u8bc1\\u7684\\u7b26\\u53f7\"},\"totalSupply()\":{\"details\":\"\\u8fd4\\u56de\\u901a\\u8bc1\\u7684\\u603b\\u4f9b\\u5e94\\u91cf\"},\"transfer(address,uint256)\":{\"details\":\"\\u5c06`amount`\\u901a\\u8bc1\\u4ece\\u8c03\\u7528\\u8005\\u8d26\\u6237\\u8f6c\\u79fb\\u5230`to`\\u8d26\\u6237 \\u8fd4\\u56de\\u4e00\\u4e2a\\u5e03\\u5c14\\u503c\\u8868\\u793a\\u64cd\\u4f5c\\u662f\\u5426\\u6210\\u529f \\u89e6\\u53d1 {Transfer} \\u4e8b\\u4ef6\"},\"transferFrom(address,address,uint256)\":{\"details\":\"\\u4f7f\\u7528\\u6388\\u6743\\u673a\\u5236\\u4ece`from`\\u8d26\\u6237\\u8f6c\\u79fb`amount`\\u901a\\u8bc1\\u5230`to`\\u8d26\\u6237 \\u7136\\u540e\\u4ece\\u8c03\\u7528\\u8005\\u7684\\u6388\\u6743\\u989d\\u5ea6\\u4e2d\\u6263\\u9664`amount` \\u8fd4\\u56de\\u4e00\\u4e2a\\u5e03\\u5c14\\u503c\\u8868\\u793a\\u64cd\\u4f5c\\u662f\\u5426\\u6210\\u529f \\u89e6\\u53d1 {Transfer} \\u4e8b\\u4ef6\"}},\"title\":\"IERC20Metadata\",\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/interfaces/IERC20Metadata.sol\":\"IERC20Metadata\"},\"evmVersion\":\"prague\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\"},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[]},\"sources\":{\"contracts/interfaces/IERC20.sol\":{\"keccak256\":\"0x40e108373df9c4de284a2a484bb0013fc8cd8c36c6109ab6618c5ad7229fc9cc\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://65de327cf43243ef170d63b33c9297f14f00178a458014b9c1a83fd824b94df3\",\"dweb:/ipfs/QmNs5bNnbmK8QL8C9QSfkmjJT2iawsTQ8yHCwSPFKZtQjh\"]},\"contracts/interfaces/IERC20Metadata.sol\":{\"keccak256\":\"0x4c5898d55076afcfd3fa13f767aa97d80e9e9eb4b86f1561d96518430b14a466\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://872da6a2d46497c646e5acc982ee1eb238bcd99c82cb9e5cd0a4f5ac16f821d2\",\"dweb:/ipfs/QmTFmVmZrNUs8Df6Y5mUPeRQhCojn4nD2Pn6kbngs9hvC7\"]}},\"version\":1}",
+					"storageLayout": {
+						"storage": [],
+						"types": null
+					},
+					"userdoc": {
+						"kind": "user",
+						"methods": {},
+						"version": 1
+					}
+				}
+			}
+		},
+		"sources": {
+			"contracts/interfaces/IERC20.sol": {
+				"ast": {
+					"absolutePath": "contracts/interfaces/IERC20.sol",
+					"exportedSymbols": {
+						"IERC20": [
+							77
+						]
+					},
+					"id": 78,
+					"license": "MIT",
+					"nodeType": "SourceUnit",
+					"nodes": [
+						{
+							"id": 1,
+							"literals": [
+								"solidity",
+								"^",
+								"0.8",
+								".30"
+							],
+							"nodeType": "PragmaDirective",
+							"src": "33:24:0"
+						},
+						{
+							"abstract": false,
+							"baseContracts": [],
+							"canonicalName": "IERC20",
+							"contractDependencies": [],
+							"contractKind": "interface",
+							"documentation": {
+								"id": 2,
+								"nodeType": "StructuredDocumentation",
+								"src": "61:125:0",
+								"text": " @title IERC20\n @dev ERC20标准接口，遵循EIP-20标准\n 来源：https://eips.ethereum.org/EIPS/eip-20"
+							},
+							"fullyImplemented": false,
+							"id": 77,
+							"linearizedBaseContracts": [
+								77
+							],
+							"name": "IERC20",
+							"nameLocation": "198:6:0",
+							"nodeType": "ContractDefinition",
+							"nodes": [
+								{
+									"anonymous": false,
+									"documentation": {
+										"id": 3,
+										"nodeType": "StructuredDocumentation",
+										"src": "212:78:0",
+										"text": " @dev 当通证从`from`账户转移到`to`账户时触发"
+									},
+									"eventSelector": "ddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+									"id": 11,
+									"name": "Transfer",
+									"nameLocation": "302:8:0",
+									"nodeType": "EventDefinition",
+									"parameters": {
+										"id": 10,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 5,
+												"indexed": true,
+												"mutability": "mutable",
+												"name": "from",
+												"nameLocation": "327:4:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 11,
+												"src": "311:20:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_address",
+													"typeString": "address"
+												},
+												"typeName": {
+													"id": 4,
+													"name": "address",
+													"nodeType": "ElementaryTypeName",
+													"src": "311:7:0",
+													"stateMutability": "nonpayable",
+													"typeDescriptions": {
+														"typeIdentifier": "t_address",
+														"typeString": "address"
+													}
+												},
+												"visibility": "internal"
+											},
+											{
+												"constant": false,
+												"id": 7,
+												"indexed": true,
+												"mutability": "mutable",
+												"name": "to",
+												"nameLocation": "349:2:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 11,
+												"src": "333:18:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_address",
+													"typeString": "address"
+												},
+												"typeName": {
+													"id": 6,
+													"name": "address",
+													"nodeType": "ElementaryTypeName",
+													"src": "333:7:0",
+													"stateMutability": "nonpayable",
+													"typeDescriptions": {
+														"typeIdentifier": "t_address",
+														"typeString": "address"
+													}
+												},
+												"visibility": "internal"
+											},
+											{
+												"constant": false,
+												"id": 9,
+												"indexed": false,
+												"mutability": "mutable",
+												"name": "value",
+												"nameLocation": "361:5:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 11,
+												"src": "353:13:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint256",
+													"typeString": "uint256"
+												},
+												"typeName": {
+													"id": 8,
+													"name": "uint256",
+													"nodeType": "ElementaryTypeName",
+													"src": "353:7:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_uint256",
+														"typeString": "uint256"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "310:57:0"
+									},
+									"src": "296:72:0"
+								},
+								{
+									"anonymous": false,
+									"documentation": {
+										"id": 12,
+										"nodeType": "StructuredDocumentation",
+										"src": "376:112:0",
+										"text": " @dev 当`spender`获得`owner`的通证授权时触发\n `value`是新的授权额度"
+									},
+									"eventSelector": "8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925",
+									"id": 20,
+									"name": "Approval",
+									"nameLocation": "500:8:0",
+									"nodeType": "EventDefinition",
+									"parameters": {
+										"id": 19,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 14,
+												"indexed": true,
+												"mutability": "mutable",
+												"name": "owner",
+												"nameLocation": "525:5:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 20,
+												"src": "509:21:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_address",
+													"typeString": "address"
+												},
+												"typeName": {
+													"id": 13,
+													"name": "address",
+													"nodeType": "ElementaryTypeName",
+													"src": "509:7:0",
+													"stateMutability": "nonpayable",
+													"typeDescriptions": {
+														"typeIdentifier": "t_address",
+														"typeString": "address"
+													}
+												},
+												"visibility": "internal"
+											},
+											{
+												"constant": false,
+												"id": 16,
+												"indexed": true,
+												"mutability": "mutable",
+												"name": "spender",
+												"nameLocation": "548:7:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 20,
+												"src": "532:23:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_address",
+													"typeString": "address"
+												},
+												"typeName": {
+													"id": 15,
+													"name": "address",
+													"nodeType": "ElementaryTypeName",
+													"src": "532:7:0",
+													"stateMutability": "nonpayable",
+													"typeDescriptions": {
+														"typeIdentifier": "t_address",
+														"typeString": "address"
+													}
+												},
+												"visibility": "internal"
+											},
+											{
+												"constant": false,
+												"id": 18,
+												"indexed": false,
+												"mutability": "mutable",
+												"name": "value",
+												"nameLocation": "565:5:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 20,
+												"src": "557:13:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint256",
+													"typeString": "uint256"
+												},
+												"typeName": {
+													"id": 17,
+													"name": "uint256",
+													"nodeType": "ElementaryTypeName",
+													"src": "557:7:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_uint256",
+														"typeString": "uint256"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "508:63:0"
+									},
+									"src": "494:78:0"
+								},
+								{
+									"documentation": {
+										"id": 21,
+										"nodeType": "StructuredDocumentation",
+										"src": "580:53:0",
+										"text": " @dev 返回通证的总供应量"
+									},
+									"functionSelector": "18160ddd",
+									"id": 26,
+									"implemented": false,
+									"kind": "function",
+									"modifiers": [],
+									"name": "totalSupply",
+									"nameLocation": "648:11:0",
+									"nodeType": "FunctionDefinition",
+									"parameters": {
+										"id": 22,
+										"nodeType": "ParameterList",
+										"parameters": [],
+										"src": "659:2:0"
+									},
+									"returnParameters": {
+										"id": 25,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 24,
+												"mutability": "mutable",
+												"name": "",
+												"nameLocation": "-1:-1:-1",
+												"nodeType": "VariableDeclaration",
+												"scope": 26,
+												"src": "685:7:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint256",
+													"typeString": "uint256"
+												},
+												"typeName": {
+													"id": 23,
+													"name": "uint256",
+													"nodeType": "ElementaryTypeName",
+													"src": "685:7:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_uint256",
+														"typeString": "uint256"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "684:9:0"
+									},
+									"scope": 77,
+									"src": "639:55:0",
+									"stateMutability": "view",
+									"virtual": false,
+									"visibility": "external"
+								},
+								{
+									"documentation": {
+										"id": 27,
+										"nodeType": "StructuredDocumentation",
+										"src": "702:68:0",
+										"text": " @dev 返回`account`账户持有的通证数量"
+									},
+									"functionSelector": "70a08231",
+									"id": 34,
+									"implemented": false,
+									"kind": "function",
+									"modifiers": [],
+									"name": "balanceOf",
+									"nameLocation": "785:9:0",
+									"nodeType": "FunctionDefinition",
+									"parameters": {
+										"id": 30,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 29,
+												"mutability": "mutable",
+												"name": "account",
+												"nameLocation": "803:7:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 34,
+												"src": "795:15:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_address",
+													"typeString": "address"
+												},
+												"typeName": {
+													"id": 28,
+													"name": "address",
+													"nodeType": "ElementaryTypeName",
+													"src": "795:7:0",
+													"stateMutability": "nonpayable",
+													"typeDescriptions": {
+														"typeIdentifier": "t_address",
+														"typeString": "address"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "794:17:0"
+									},
+									"returnParameters": {
+										"id": 33,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 32,
+												"mutability": "mutable",
+												"name": "",
+												"nameLocation": "-1:-1:-1",
+												"nodeType": "VariableDeclaration",
+												"scope": 34,
+												"src": "835:7:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint256",
+													"typeString": "uint256"
+												},
+												"typeName": {
+													"id": 31,
+													"name": "uint256",
+													"nodeType": "ElementaryTypeName",
+													"src": "835:7:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_uint256",
+														"typeString": "uint256"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "834:9:0"
+									},
+									"scope": 77,
+									"src": "776:68:0",
+									"stateMutability": "view",
+									"virtual": false,
+									"visibility": "external"
+								},
+								{
+									"documentation": {
+										"id": 35,
+										"nodeType": "StructuredDocumentation",
+										"src": "852:167:0",
+										"text": " @dev 将`amount`通证从调用者账户转移到`to`账户\n 返回一个布尔值表示操作是否成功\n 触发 {Transfer} 事件"
+									},
+									"functionSelector": "a9059cbb",
+									"id": 44,
+									"implemented": false,
+									"kind": "function",
+									"modifiers": [],
+									"name": "transfer",
+									"nameLocation": "1034:8:0",
+									"nodeType": "FunctionDefinition",
+									"parameters": {
+										"id": 40,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 37,
+												"mutability": "mutable",
+												"name": "to",
+												"nameLocation": "1051:2:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 44,
+												"src": "1043:10:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_address",
+													"typeString": "address"
+												},
+												"typeName": {
+													"id": 36,
+													"name": "address",
+													"nodeType": "ElementaryTypeName",
+													"src": "1043:7:0",
+													"stateMutability": "nonpayable",
+													"typeDescriptions": {
+														"typeIdentifier": "t_address",
+														"typeString": "address"
+													}
+												},
+												"visibility": "internal"
+											},
+											{
+												"constant": false,
+												"id": 39,
+												"mutability": "mutable",
+												"name": "amount",
+												"nameLocation": "1063:6:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 44,
+												"src": "1055:14:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint256",
+													"typeString": "uint256"
+												},
+												"typeName": {
+													"id": 38,
+													"name": "uint256",
+													"nodeType": "ElementaryTypeName",
+													"src": "1055:7:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_uint256",
+														"typeString": "uint256"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "1042:28:0"
+									},
+									"returnParameters": {
+										"id": 43,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 42,
+												"mutability": "mutable",
+												"name": "",
+												"nameLocation": "-1:-1:-1",
+												"nodeType": "VariableDeclaration",
+												"scope": 44,
+												"src": "1089:4:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_bool",
+													"typeString": "bool"
+												},
+												"typeName": {
+													"id": 41,
+													"name": "bool",
+													"nodeType": "ElementaryTypeName",
+													"src": "1089:4:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_bool",
+														"typeString": "bool"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "1088:6:0"
+									},
+									"scope": 77,
+									"src": "1025:70:0",
+									"stateMutability": "nonpayable",
+									"virtual": false,
+									"visibility": "external"
+								},
+								{
+									"documentation": {
+										"id": 45,
+										"nodeType": "StructuredDocumentation",
+										"src": "1103:169:0",
+										"text": " @dev 返回`spender`代表`owner`花费的通证剩余额度\n 默认值为0\n 当调用 {approve} 或 {transferFrom} 时此值会改变"
+									},
+									"functionSelector": "dd62ed3e",
+									"id": 54,
+									"implemented": false,
+									"kind": "function",
+									"modifiers": [],
+									"name": "allowance",
+									"nameLocation": "1287:9:0",
+									"nodeType": "FunctionDefinition",
+									"parameters": {
+										"id": 50,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 47,
+												"mutability": "mutable",
+												"name": "owner",
+												"nameLocation": "1305:5:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 54,
+												"src": "1297:13:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_address",
+													"typeString": "address"
+												},
+												"typeName": {
+													"id": 46,
+													"name": "address",
+													"nodeType": "ElementaryTypeName",
+													"src": "1297:7:0",
+													"stateMutability": "nonpayable",
+													"typeDescriptions": {
+														"typeIdentifier": "t_address",
+														"typeString": "address"
+													}
+												},
+												"visibility": "internal"
+											},
+											{
+												"constant": false,
+												"id": 49,
+												"mutability": "mutable",
+												"name": "spender",
+												"nameLocation": "1320:7:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 54,
+												"src": "1312:15:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_address",
+													"typeString": "address"
+												},
+												"typeName": {
+													"id": 48,
+													"name": "address",
+													"nodeType": "ElementaryTypeName",
+													"src": "1312:7:0",
+													"stateMutability": "nonpayable",
+													"typeDescriptions": {
+														"typeIdentifier": "t_address",
+														"typeString": "address"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "1296:32:0"
+									},
+									"returnParameters": {
+										"id": 53,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 52,
+												"mutability": "mutable",
+												"name": "",
+												"nameLocation": "-1:-1:-1",
+												"nodeType": "VariableDeclaration",
+												"scope": 54,
+												"src": "1352:7:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint256",
+													"typeString": "uint256"
+												},
+												"typeName": {
+													"id": 51,
+													"name": "uint256",
+													"nodeType": "ElementaryTypeName",
+													"src": "1352:7:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_uint256",
+														"typeString": "uint256"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "1351:9:0"
+									},
+									"scope": 77,
+									"src": "1278:83:0",
+									"stateMutability": "view",
+									"virtual": false,
+									"visibility": "external"
+								},
+								{
+									"documentation": {
+										"id": 55,
+										"nodeType": "StructuredDocumentation",
+										"src": "1369:154:0",
+										"text": " @dev 将`amount`通证授权给`spender`使用\n 返回一个布尔值表示操作是否成功\n 触发 {Approval} 事件"
+									},
+									"functionSelector": "095ea7b3",
+									"id": 64,
+									"implemented": false,
+									"kind": "function",
+									"modifiers": [],
+									"name": "approve",
+									"nameLocation": "1538:7:0",
+									"nodeType": "FunctionDefinition",
+									"parameters": {
+										"id": 60,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 57,
+												"mutability": "mutable",
+												"name": "spender",
+												"nameLocation": "1554:7:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 64,
+												"src": "1546:15:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_address",
+													"typeString": "address"
+												},
+												"typeName": {
+													"id": 56,
+													"name": "address",
+													"nodeType": "ElementaryTypeName",
+													"src": "1546:7:0",
+													"stateMutability": "nonpayable",
+													"typeDescriptions": {
+														"typeIdentifier": "t_address",
+														"typeString": "address"
+													}
+												},
+												"visibility": "internal"
+											},
+											{
+												"constant": false,
+												"id": 59,
+												"mutability": "mutable",
+												"name": "amount",
+												"nameLocation": "1571:6:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 64,
+												"src": "1563:14:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint256",
+													"typeString": "uint256"
+												},
+												"typeName": {
+													"id": 58,
+													"name": "uint256",
+													"nodeType": "ElementaryTypeName",
+													"src": "1563:7:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_uint256",
+														"typeString": "uint256"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "1545:33:0"
+									},
+									"returnParameters": {
+										"id": 63,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 62,
+												"mutability": "mutable",
+												"name": "",
+												"nameLocation": "-1:-1:-1",
+												"nodeType": "VariableDeclaration",
+												"scope": 64,
+												"src": "1597:4:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_bool",
+													"typeString": "bool"
+												},
+												"typeName": {
+													"id": 61,
+													"name": "bool",
+													"nodeType": "ElementaryTypeName",
+													"src": "1597:4:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_bool",
+														"typeString": "bool"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "1596:6:0"
+									},
+									"scope": 77,
+									"src": "1529:74:0",
+									"stateMutability": "nonpayable",
+									"virtual": false,
+									"visibility": "external"
+								},
+								{
+									"documentation": {
+										"id": 65,
+										"nodeType": "StructuredDocumentation",
+										"src": "1611:238:0",
+										"text": " @dev 使用授权机制从`from`账户转移`amount`通证到`to`账户\n 然后从调用者的授权额度中扣除`amount`\n 返回一个布尔值表示操作是否成功\n 触发 {Transfer} 事件"
+									},
+									"functionSelector": "23b872dd",
+									"id": 76,
+									"implemented": false,
+									"kind": "function",
+									"modifiers": [],
+									"name": "transferFrom",
+									"nameLocation": "1864:12:0",
+									"nodeType": "FunctionDefinition",
+									"parameters": {
+										"id": 72,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 67,
+												"mutability": "mutable",
+												"name": "from",
+												"nameLocation": "1885:4:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 76,
+												"src": "1877:12:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_address",
+													"typeString": "address"
+												},
+												"typeName": {
+													"id": 66,
+													"name": "address",
+													"nodeType": "ElementaryTypeName",
+													"src": "1877:7:0",
+													"stateMutability": "nonpayable",
+													"typeDescriptions": {
+														"typeIdentifier": "t_address",
+														"typeString": "address"
+													}
+												},
+												"visibility": "internal"
+											},
+											{
+												"constant": false,
+												"id": 69,
+												"mutability": "mutable",
+												"name": "to",
+												"nameLocation": "1899:2:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 76,
+												"src": "1891:10:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_address",
+													"typeString": "address"
+												},
+												"typeName": {
+													"id": 68,
+													"name": "address",
+													"nodeType": "ElementaryTypeName",
+													"src": "1891:7:0",
+													"stateMutability": "nonpayable",
+													"typeDescriptions": {
+														"typeIdentifier": "t_address",
+														"typeString": "address"
+													}
+												},
+												"visibility": "internal"
+											},
+											{
+												"constant": false,
+												"id": 71,
+												"mutability": "mutable",
+												"name": "amount",
+												"nameLocation": "1911:6:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 76,
+												"src": "1903:14:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint256",
+													"typeString": "uint256"
+												},
+												"typeName": {
+													"id": 70,
+													"name": "uint256",
+													"nodeType": "ElementaryTypeName",
+													"src": "1903:7:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_uint256",
+														"typeString": "uint256"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "1876:42:0"
+									},
+									"returnParameters": {
+										"id": 75,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 74,
+												"mutability": "mutable",
+												"name": "",
+												"nameLocation": "-1:-1:-1",
+												"nodeType": "VariableDeclaration",
+												"scope": 76,
+												"src": "1937:4:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_bool",
+													"typeString": "bool"
+												},
+												"typeName": {
+													"id": 73,
+													"name": "bool",
+													"nodeType": "ElementaryTypeName",
+													"src": "1937:4:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_bool",
+														"typeString": "bool"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "1936:6:0"
+									},
+									"scope": 77,
+									"src": "1855:88:0",
+									"stateMutability": "nonpayable",
+									"virtual": false,
+									"visibility": "external"
+								}
+							],
+							"scope": 78,
+							"src": "188:1758:0",
+							"usedErrors": [],
+							"usedEvents": [
+								11,
+								20
+							]
+						}
+					],
+					"src": "33:1913:0"
+				},
+				"id": 0
+			},
+			"contracts/interfaces/IERC20Metadata.sol": {
+				"ast": {
+					"absolutePath": "contracts/interfaces/IERC20Metadata.sol",
+					"exportedSymbols": {
+						"IERC20": [
+							77
+						],
+						"IERC20Metadata": [
+							102
+						]
+					},
+					"id": 103,
+					"license": "MIT",
+					"nodeType": "SourceUnit",
+					"nodes": [
+						{
+							"id": 79,
+							"literals": [
+								"solidity",
+								"^",
+								"0.8",
+								".30"
+							],
+							"nodeType": "PragmaDirective",
+							"src": "33:24:1"
+						},
+						{
+							"absolutePath": "contracts/interfaces/IERC20.sol",
+							"file": "./IERC20.sol",
+							"id": 80,
+							"nameLocation": "-1:-1:-1",
+							"nodeType": "ImportDirective",
+							"scope": 103,
+							"sourceUnit": 78,
+							"src": "61:22:1",
+							"symbolAliases": [],
+							"unitAlias": ""
+						},
+						{
+							"abstract": false,
+							"baseContracts": [
+								{
+									"baseName": {
+										"id": 82,
+										"name": "IERC20",
+										"nameLocations": [
+											"225:6:1"
+										],
+										"nodeType": "IdentifierPath",
+										"referencedDeclaration": 77,
+										"src": "225:6:1"
+									},
+									"id": 83,
+									"nodeType": "InheritanceSpecifier",
+									"src": "225:6:1"
+								}
+							],
+							"canonicalName": "IERC20Metadata",
+							"contractDependencies": [],
+							"contractKind": "interface",
+							"documentation": {
+								"id": 81,
+								"nodeType": "StructuredDocumentation",
+								"src": "87:108:1",
+								"text": " @title IERC20Metadata\n @dev ERC20通证的可选元数据接口\n 遵循EIP-20标准扩展"
+							},
+							"fullyImplemented": false,
+							"id": 102,
+							"linearizedBaseContracts": [
+								102,
+								77
+							],
+							"name": "IERC20Metadata",
+							"nameLocation": "207:14:1",
+							"nodeType": "ContractDefinition",
+							"nodes": [
+								{
+									"documentation": {
+										"id": 84,
+										"nodeType": "StructuredDocumentation",
+										"src": "239:47:1",
+										"text": " @dev 返回通证的名称"
+									},
+									"functionSelector": "06fdde03",
+									"id": 89,
+									"implemented": false,
+									"kind": "function",
+									"modifiers": [],
+									"name": "name",
+									"nameLocation": "301:4:1",
+									"nodeType": "FunctionDefinition",
+									"parameters": {
+										"id": 85,
+										"nodeType": "ParameterList",
+										"parameters": [],
+										"src": "305:2:1"
+									},
+									"returnParameters": {
+										"id": 88,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 87,
+												"mutability": "mutable",
+												"name": "",
+												"nameLocation": "-1:-1:-1",
+												"nodeType": "VariableDeclaration",
+												"scope": 89,
+												"src": "331:13:1",
+												"stateVariable": false,
+												"storageLocation": "memory",
+												"typeDescriptions": {
+													"typeIdentifier": "t_string_memory_ptr",
+													"typeString": "string"
+												},
+												"typeName": {
+													"id": 86,
+													"name": "string",
+													"nodeType": "ElementaryTypeName",
+													"src": "331:6:1",
+													"typeDescriptions": {
+														"typeIdentifier": "t_string_storage_ptr",
+														"typeString": "string"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "330:15:1"
+									},
+									"scope": 102,
+									"src": "292:54:1",
+									"stateMutability": "view",
+									"virtual": false,
+									"visibility": "external"
+								},
+								{
+									"documentation": {
+										"id": 90,
+										"nodeType": "StructuredDocumentation",
+										"src": "354:47:1",
+										"text": " @dev 返回通证的符号"
+									},
+									"functionSelector": "95d89b41",
+									"id": 95,
+									"implemented": false,
+									"kind": "function",
+									"modifiers": [],
+									"name": "symbol",
+									"nameLocation": "416:6:1",
+									"nodeType": "FunctionDefinition",
+									"parameters": {
+										"id": 91,
+										"nodeType": "ParameterList",
+										"parameters": [],
+										"src": "422:2:1"
+									},
+									"returnParameters": {
+										"id": 94,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 93,
+												"mutability": "mutable",
+												"name": "",
+												"nameLocation": "-1:-1:-1",
+												"nodeType": "VariableDeclaration",
+												"scope": 95,
+												"src": "448:13:1",
+												"stateVariable": false,
+												"storageLocation": "memory",
+												"typeDescriptions": {
+													"typeIdentifier": "t_string_memory_ptr",
+													"typeString": "string"
+												},
+												"typeName": {
+													"id": 92,
+													"name": "string",
+													"nodeType": "ElementaryTypeName",
+													"src": "448:6:1",
+													"typeDescriptions": {
+														"typeIdentifier": "t_string_storage_ptr",
+														"typeString": "string"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "447:15:1"
+									},
+									"scope": 102,
+									"src": "407:56:1",
+									"stateMutability": "view",
+									"virtual": false,
+									"visibility": "external"
+								},
+								{
+									"documentation": {
+										"id": 96,
+										"nodeType": "StructuredDocumentation",
+										"src": "471:59:1",
+										"text": " @dev 返回通证使用的小数位数"
+									},
+									"functionSelector": "313ce567",
+									"id": 101,
+									"implemented": false,
+									"kind": "function",
+									"modifiers": [],
+									"name": "decimals",
+									"nameLocation": "545:8:1",
+									"nodeType": "FunctionDefinition",
+									"parameters": {
+										"id": 97,
+										"nodeType": "ParameterList",
+										"parameters": [],
+										"src": "553:2:1"
+									},
+									"returnParameters": {
+										"id": 100,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 99,
+												"mutability": "mutable",
+												"name": "",
+												"nameLocation": "-1:-1:-1",
+												"nodeType": "VariableDeclaration",
+												"scope": 101,
+												"src": "579:5:1",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint8",
+													"typeString": "uint8"
+												},
+												"typeName": {
+													"id": 98,
+													"name": "uint8",
+													"nodeType": "ElementaryTypeName",
+													"src": "579:5:1",
+													"typeDescriptions": {
+														"typeIdentifier": "t_uint8",
+														"typeString": "uint8"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "578:7:1"
+									},
+									"scope": 102,
+									"src": "536:50:1",
+									"stateMutability": "view",
+									"virtual": false,
+									"visibility": "external"
+								}
+							],
+							"scope": 103,
+							"src": "197:392:1",
+							"usedErrors": [],
+							"usedEvents": [
+								11,
+								20
+							]
+						}
+					],
+					"src": "33:556:1"
+				},
+				"id": 1
+			}
+		}
+	}
+}

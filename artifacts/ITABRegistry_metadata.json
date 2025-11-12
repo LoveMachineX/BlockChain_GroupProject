@@ -1,0 +1,399 @@
+{
+	"compiler": {
+		"version": "0.8.30+commit.73712a01"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "uint256",
+						"name": "assetId",
+						"type": "uint256"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "owner",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "initialValue",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "string",
+						"name": "metadataHash",
+						"type": "string"
+					},
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "tokenContract",
+						"type": "address"
+					}
+				],
+				"name": "AssetRegistered",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "uint256",
+						"name": "assetId",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "newValue",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "bool",
+						"name": "isActive",
+						"type": "bool"
+					}
+				],
+				"name": "AssetStatusUpdated",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "minter",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "bool",
+						"name": "authorized",
+						"type": "bool"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "by",
+						"type": "address"
+					}
+				],
+				"name": "MinterAuthorizationChanged",
+				"type": "event"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "assetId",
+						"type": "uint256"
+					}
+				],
+				"name": "getAsset",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "uint256",
+								"name": "assetId",
+								"type": "uint256"
+							},
+							{
+								"internalType": "address",
+								"name": "owner",
+								"type": "address"
+							},
+							{
+								"internalType": "uint256",
+								"name": "initialValue",
+								"type": "uint256"
+							},
+							{
+								"internalType": "uint256",
+								"name": "currentValue",
+								"type": "uint256"
+							},
+							{
+								"internalType": "uint256",
+								"name": "registrationDate",
+								"type": "uint256"
+							},
+							{
+								"internalType": "bool",
+								"name": "isActive",
+								"type": "bool"
+							},
+							{
+								"internalType": "string",
+								"name": "metadataHash",
+								"type": "string"
+							},
+							{
+								"internalType": "address",
+								"name": "tokenContract",
+								"type": "address"
+							}
+						],
+						"internalType": "struct ITABRegistry.Asset",
+						"name": "",
+						"type": "tuple"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "getNextAssetId",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "minter",
+						"type": "address"
+					}
+				],
+				"name": "isAuthorizedMinter",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "oracleData",
+				"outputs": [
+					{
+						"internalType": "contract IOracleData",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "assetOwner",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "initialValue",
+						"type": "uint256"
+					},
+					{
+						"internalType": "string",
+						"name": "metadataHash",
+						"type": "string"
+					},
+					{
+						"internalType": "address",
+						"name": "tokenContract",
+						"type": "address"
+					},
+					{
+						"internalType": "bytes",
+						"name": "oracleSignature",
+						"type": "bytes"
+					}
+				],
+				"name": "registerAsset",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "minter",
+						"type": "address"
+					},
+					{
+						"internalType": "bool",
+						"name": "authorized",
+						"type": "bool"
+					}
+				],
+				"name": "setAuthorizedMinter",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "assetId",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "newValue",
+						"type": "uint256"
+					},
+					{
+						"internalType": "bool",
+						"name": "isActive",
+						"type": "bool"
+					}
+				],
+				"name": "updateAssetStatus",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"details": "资产注册表接口 定义资产NFT注册和管理的标准接口",
+			"events": {
+				"AssetRegistered(uint256,address,uint256,string,address)": {
+					"details": "当新资产注册时触发"
+				},
+				"AssetStatusUpdated(uint256,uint256,bool)": {
+					"details": "当资产状态更新时触发"
+				},
+				"MinterAuthorizationChanged(address,bool,address)": {
+					"details": "当铸币者授权状态改变时触发"
+				}
+			},
+			"kind": "dev",
+			"methods": {
+				"getAsset(uint256)": {
+					"details": "获取资产信息",
+					"params": {
+						"assetId": "资产ID"
+					},
+					"returns": {
+						"_0": "完整的资产信息结构"
+					}
+				},
+				"getNextAssetId()": {
+					"details": "获取下一个可用的资产ID",
+					"returns": {
+						"_0": "下一个资产ID"
+					}
+				},
+				"isAuthorizedMinter(address)": {
+					"details": "检查地址是否为授权铸币者",
+					"params": {
+						"minter": "要检查的地址"
+					},
+					"returns": {
+						"_0": "是否为授权铸币者"
+					}
+				},
+				"oracleData()": {
+					"details": "获取预言机数据合约地址",
+					"returns": {
+						"_0": "预言机数据合约地址"
+					}
+				},
+				"registerAsset(address,uint256,string,address,bytes)": {
+					"details": "注册新资产",
+					"params": {
+						"assetOwner": "资产所有者地址",
+						"initialValue": "资产初始价值",
+						"metadataHash": "资产元数据IPFS哈希",
+						"oracleSignature": "预言机签名（用于验证）",
+						"tokenContract": "对应的映射通证合约地址"
+					},
+					"returns": {
+						"_0": "assetId 新注册的资产ID"
+					}
+				},
+				"setAuthorizedMinter(address,bool)": {
+					"details": "设置授权铸币者",
+					"params": {
+						"authorized": "是否授权",
+						"minter": "铸币者地址"
+					}
+				},
+				"updateAssetStatus(uint256,uint256,bool)": {
+					"details": "更新资产状态（仅预言机可调用）",
+					"params": {
+						"assetId": "资产ID",
+						"isActive": "资产是否活跃",
+						"newValue": "新的资产价值"
+					}
+				}
+			},
+			"title": "ITABRegistry",
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"contracts/interfaces/ITABRegistry.sol": "ITABRegistry"
+		},
+		"evmVersion": "prague",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"contracts/interfaces/IOracleData.sol": {
+			"keccak256": "0xbc31cbdb4c0969b6d33a9561e9b686c5391e269d5aea52109e183155f762aa42",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://867eb30ea17d19e2d1fbd91371f514827d7035a4ffa5f3a50ee759afcfc48570",
+				"dweb:/ipfs/QmRe3hpXFa3ged9zmMnseuzBMEd8nAM4E3iD4KmtdGHSeK"
+			]
+		},
+		"contracts/interfaces/ITABRegistry.sol": {
+			"keccak256": "0xa0b0a34f726239b43ed4db89dc8b4dba78faaae4510e9731f19554e1d680c6ba",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://ed1253e5b7c8fd36dd548b3867cc46e21e9609e70d4ff316ae87022cc3f3187b",
+				"dweb:/ipfs/QmQvTPMGdqVZGi9z3XvQsfRCGMqxzK6QUh9VvfHG8jG9v4"
+			]
+		}
+	},
+	"version": 1
+}

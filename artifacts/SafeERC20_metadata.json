@@ -1,0 +1,55 @@
+{
+	"compiler": {
+		"version": "0.8.30+commit.73712a01"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [],
+		"devdoc": {
+			"details": "安全ERC20操作库，包装返回值为布尔值的操作 遵循OpenZeppelin SafeERC20的设计理念",
+			"kind": "dev",
+			"methods": {},
+			"title": "SafeERC20",
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"contracts/interfaces/IERC20SafeTransfer.sol": "SafeERC20"
+		},
+		"evmVersion": "prague",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"contracts/interfaces/IERC20.sol": {
+			"keccak256": "0x6b824d9b8d3ba22db31d066c542bcd4d0d17ea6631de11a82effbf7507db012f",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://05994efb5294db8b7a1175b2d2de5f6b1df437c0a5b7cbb045f6f43746624996",
+				"dweb:/ipfs/QmRqa5B3JtPfYUiXy4HTeV9MLMgKnoMrmxw76HkHFVwFR4"
+			]
+		},
+		"contracts/interfaces/IERC20SafeTransfer.sol": {
+			"keccak256": "0xb174eed673af0c75c21f979106f257bf440230ba087f5b2bbc33e5eb62fc5c63",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://34a0d1db0eb45757c5b31dd07945afef7e43f00765553b9a5e7978ec68c56548",
+				"dweb:/ipfs/QmVSHqRB3AJkJSdRoauz1EDHiD32UiuVKuGqxBDbpoxeM1"
+			]
+		}
+	},
+	"version": 1
+}

@@ -1,0 +1,341 @@
+{
+	"compiler": {
+		"version": "0.8.30+commit.73712a01"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "owner",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "registry",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "oracleData",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "assetToken",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "string",
+						"name": "tokenName",
+						"type": "string"
+					},
+					{
+						"indexed": false,
+						"internalType": "string",
+						"name": "tokenSymbol",
+						"type": "string"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "collateralRatio",
+						"type": "uint256"
+					}
+				],
+				"name": "ProtocolDeployed",
+				"type": "event"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "string",
+						"name": "tokenName",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "tokenSymbol",
+						"type": "string"
+					},
+					{
+						"internalType": "uint256",
+						"name": "collateralRatio",
+						"type": "uint256"
+					}
+				],
+				"name": "deployProtocol",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "registry",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "oracleData",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "assetToken",
+						"type": "address"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "user",
+						"type": "address"
+					}
+				],
+				"name": "getLatestProtocol",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "address",
+								"name": "registry",
+								"type": "address"
+							},
+							{
+								"internalType": "address",
+								"name": "oracleData",
+								"type": "address"
+							},
+							{
+								"internalType": "address",
+								"name": "assetToken",
+								"type": "address"
+							},
+							{
+								"internalType": "address",
+								"name": "owner",
+								"type": "address"
+							},
+							{
+								"internalType": "uint256",
+								"name": "deployedAt",
+								"type": "uint256"
+							},
+							{
+								"internalType": "string",
+								"name": "tokenName",
+								"type": "string"
+							},
+							{
+								"internalType": "string",
+								"name": "tokenSymbol",
+								"type": "string"
+							}
+						],
+						"internalType": "struct ITABFactory.DeployedProtocol",
+						"name": "",
+						"type": "tuple"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "user",
+						"type": "address"
+					}
+				],
+				"name": "getUserProtocolCount",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "user",
+						"type": "address"
+					}
+				],
+				"name": "getUserProtocols",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "address",
+								"name": "registry",
+								"type": "address"
+							},
+							{
+								"internalType": "address",
+								"name": "oracleData",
+								"type": "address"
+							},
+							{
+								"internalType": "address",
+								"name": "assetToken",
+								"type": "address"
+							},
+							{
+								"internalType": "address",
+								"name": "owner",
+								"type": "address"
+							},
+							{
+								"internalType": "uint256",
+								"name": "deployedAt",
+								"type": "uint256"
+							},
+							{
+								"internalType": "string",
+								"name": "tokenName",
+								"type": "string"
+							},
+							{
+								"internalType": "string",
+								"name": "tokenSymbol",
+								"type": "string"
+							}
+						],
+						"internalType": "struct ITABFactory.DeployedProtocol[]",
+						"name": "",
+						"type": "tuple[]"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "component",
+						"type": "address"
+					}
+				],
+				"name": "isProtocolComponent",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"details": "TAB协议工厂合约接口 定义协议部署和管理的标准接口",
+			"events": {
+				"ProtocolDeployed(address,address,address,address,string,string,uint256)": {
+					"details": "当新协议部署时触发"
+				}
+			},
+			"kind": "dev",
+			"methods": {
+				"deployProtocol(string,string,uint256)": {
+					"details": "部署完整协议套件",
+					"params": {
+						"collateralRatio": "抵押率",
+						"tokenName": "通证名称",
+						"tokenSymbol": "通证符号"
+					},
+					"returns": {
+						"assetToken": "资产通证合约地址",
+						"oracleData": "预言机数据合约地址",
+						"registry": "注册表合约地址"
+					}
+				},
+				"getLatestProtocol(address)": {
+					"details": "获取最新的协议部署信息",
+					"params": {
+						"user": "用户地址"
+					},
+					"returns": {
+						"_0": "最新的协议信息"
+					}
+				},
+				"getUserProtocolCount(address)": {
+					"details": "获取用户部署的协议数量",
+					"params": {
+						"user": "用户地址"
+					},
+					"returns": {
+						"_0": "协议数量"
+					}
+				},
+				"getUserProtocols(address)": {
+					"details": "获取用户部署的所有协议",
+					"params": {
+						"user": "用户地址"
+					},
+					"returns": {
+						"_0": "用户部署的协议数组"
+					}
+				},
+				"isProtocolComponent(address)": {
+					"details": "检查地址是否为已部署的协议组件",
+					"params": {
+						"component": "要检查的地址"
+					},
+					"returns": {
+						"_0": "是否为协议组件"
+					}
+				}
+			},
+			"title": "ITABFactory",
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"contracts/interfaces/ITABFactory.sol": "ITABFactory"
+		},
+		"evmVersion": "prague",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"contracts/interfaces/ITABFactory.sol": {
+			"keccak256": "0x15c6a8e55993e66333bc21ef2ece49a37a59b1bc849aad2a308b57e3abbc0e90",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://2ab8773fd639eab4094fbeb67de433a90c556df91bb49c30715b75a47fcc0bad",
+				"dweb:/ipfs/Qmf5JccuLGeQ5FABqpWo8phc8sVk1qNjVkDVRQs119c2zs"
+			]
+		}
+	},
+	"version": 1
+}

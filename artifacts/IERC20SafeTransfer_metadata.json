@@ -1,0 +1,210 @@
+{
+	"compiler": {
+		"version": "0.8.30+commit.73712a01"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "token",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "spender",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "value",
+						"type": "uint256"
+					}
+				],
+				"name": "safeApprove",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "token",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "spender",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "value",
+						"type": "uint256"
+					}
+				],
+				"name": "safeDecreaseAllowance",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "token",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "spender",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "value",
+						"type": "uint256"
+					}
+				],
+				"name": "safeIncreaseAllowance",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "token",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "to",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "value",
+						"type": "uint256"
+					}
+				],
+				"name": "safeTransfer",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "token",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "from",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "to",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "value",
+						"type": "uint256"
+					}
+				],
+				"name": "safeTransferFrom",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"details": "安全ERC20转账操作接口 提供带有返回值检查的安全转账方法",
+			"kind": "dev",
+			"methods": {
+				"safeApprove(address,address,uint256)": {
+					"details": "安全授权，如果失败会回滚交易",
+					"params": {
+						"spender": "授权地址",
+						"token": "通证合约地址",
+						"value": "授权金额"
+					}
+				},
+				"safeDecreaseAllowance(address,address,uint256)": {
+					"details": "安全减少授权额度",
+					"params": {
+						"spender": "授权地址",
+						"token": "通证合约地址",
+						"value": "减少的授权金额"
+					}
+				},
+				"safeIncreaseAllowance(address,address,uint256)": {
+					"details": "安全增加授权额度",
+					"params": {
+						"spender": "授权地址",
+						"token": "通证合约地址",
+						"value": "增加的授权金额"
+					}
+				},
+				"safeTransfer(address,address,uint256)": {
+					"details": "安全转账，如果失败会回滚交易",
+					"params": {
+						"to": "接收地址",
+						"token": "通证合约地址",
+						"value": "转账金额"
+					}
+				},
+				"safeTransferFrom(address,address,address,uint256)": {
+					"details": "安全转账From，如果失败会回滚交易",
+					"params": {
+						"from": "发送地址",
+						"to": "接收地址",
+						"token": "通证合约地址",
+						"value": "转账金额"
+					}
+				}
+			},
+			"title": "IERC20SafeTransfer",
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"contracts/interfaces/IERC20SafeTransfer.sol": "IERC20SafeTransfer"
+		},
+		"evmVersion": "prague",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"contracts/interfaces/IERC20SafeTransfer.sol": {
+			"keccak256": "0x88a6d6ee8b20f43dad84377c48e172dd4c8e10ee6ee864ee705ba525cb23e6a0",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://fd70ab4e0f5ac4093d5a2c376ad5fd35d47f6954ef537fc7d20a087b531c6fb3",
+				"dweb:/ipfs/QmdfUdy6CSDmbtCAr5ndhhkgyLkkemSr6J5KvVANFMtzpH"
+			]
+		}
+	},
+	"version": 1
+}

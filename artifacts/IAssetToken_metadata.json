@@ -1,0 +1,730 @@
+{
+	"compiler": {
+		"version": "0.8.30+commit.73712a01"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "owner",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "spender",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "value",
+						"type": "uint256"
+					}
+				],
+				"name": "Approval",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "oldRatio",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "newRatio",
+						"type": "uint256"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "by",
+						"type": "address"
+					}
+				],
+				"name": "CollateralRatioUpdated",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "uint256",
+						"name": "assetId",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "liquidator",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "liquidatedAmount",
+						"type": "uint256"
+					}
+				],
+				"name": "LiquidationTriggered",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "uint256",
+						"name": "assetId",
+						"type": "uint256"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "user",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "TokensMinted",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "uint256",
+						"name": "assetId",
+						"type": "uint256"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "user",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "TokensRedeemed",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "from",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "to",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "value",
+						"type": "uint256"
+					}
+				],
+				"name": "Transfer",
+				"type": "event"
+			},
+			{
+				"inputs": [],
+				"name": "RATIO_BASE",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "owner",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "spender",
+						"type": "address"
+					}
+				],
+				"name": "allowance",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "spender",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "approve",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "account",
+						"type": "address"
+					}
+				],
+				"name": "balanceOf",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "collateralRatio",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "decimals",
+				"outputs": [
+					{
+						"internalType": "uint8",
+						"name": "",
+						"type": "uint8"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "assetId",
+						"type": "uint256"
+					}
+				],
+				"name": "getCollateralHealth",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "ratio",
+						"type": "uint256"
+					},
+					{
+						"internalType": "bool",
+						"name": "isHealthy",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "assetId",
+						"type": "uint256"
+					}
+				],
+				"name": "getCollateralRecord",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "uint256",
+								"name": "assetId",
+								"type": "uint256"
+							},
+							{
+								"internalType": "uint256",
+								"name": "collateralValue",
+								"type": "uint256"
+							},
+							{
+								"internalType": "uint256",
+								"name": "mintedAmount",
+								"type": "uint256"
+							},
+							{
+								"internalType": "uint256",
+								"name": "liquidationThreshold",
+								"type": "uint256"
+							},
+							{
+								"internalType": "bool",
+								"name": "isActive",
+								"type": "bool"
+							}
+						],
+						"internalType": "struct IAssetToken.CollateralInfo",
+						"name": "",
+						"type": "tuple"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "user",
+						"type": "address"
+					}
+				],
+				"name": "getUserCollaterals",
+				"outputs": [
+					{
+						"internalType": "uint256[]",
+						"name": "",
+						"type": "uint256[]"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "assetId",
+						"type": "uint256"
+					}
+				],
+				"name": "liquidate",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "assetId",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "mintWithCollateral",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "name",
+				"outputs": [
+					{
+						"internalType": "string",
+						"name": "",
+						"type": "string"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "assetId",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "redeemCollateral",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "registry",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "symbol",
+				"outputs": [
+					{
+						"internalType": "string",
+						"name": "",
+						"type": "string"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "totalSupply",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "to",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "transfer",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "from",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "to",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "transferFrom",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "newRatio",
+						"type": "uint256"
+					}
+				],
+				"name": "updateCollateralRatio",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"details": "资产映射通证接口 定义基于资产抵押铸造通证的标准接口",
+			"events": {
+				"Approval(address,address,uint256)": {
+					"details": "当`spender`获得`owner`的通证授权时触发 `value`是新的授权额度"
+				},
+				"CollateralRatioUpdated(uint256,uint256,address)": {
+					"details": "当抵押率更新时触发"
+				},
+				"LiquidationTriggered(uint256,address,uint256)": {
+					"details": "当清算被触发时触发"
+				},
+				"TokensMinted(uint256,address,uint256)": {
+					"details": "当通证铸造时触发"
+				},
+				"TokensRedeemed(uint256,address,uint256)": {
+					"details": "当通证赎回时触发"
+				},
+				"Transfer(address,address,uint256)": {
+					"details": "当通证从`from`账户转移到`to`账户时触发"
+				}
+			},
+			"kind": "dev",
+			"methods": {
+				"RATIO_BASE()": {
+					"details": "获取比率基数",
+					"returns": {
+						"_0": "比率基数（用于百分比计算）"
+					}
+				},
+				"allowance(address,address)": {
+					"details": "返回`spender`代表`owner`花费的通证剩余额度 默认值为0 当调用 {approve} 或 {transferFrom} 时此值会改变"
+				},
+				"approve(address,uint256)": {
+					"details": "将`amount`通证授权给`spender`使用 返回一个布尔值表示操作是否成功 触发 {Approval} 事件"
+				},
+				"balanceOf(address)": {
+					"details": "返回`account`账户持有的通证数量"
+				},
+				"collateralRatio()": {
+					"details": "获取当前抵押率",
+					"returns": {
+						"_0": "抵押率（基于RATIO_BASE）"
+					}
+				},
+				"decimals()": {
+					"details": "返回通证使用的小数位数"
+				},
+				"getCollateralHealth(uint256)": {
+					"details": "检查抵押品健康状况",
+					"params": {
+						"assetId": "资产ID"
+					},
+					"returns": {
+						"isHealthy": "是否健康（高于清算阈值）",
+						"ratio": "当前抵押率"
+					}
+				},
+				"getCollateralRecord(uint256)": {
+					"details": "获取抵押记录",
+					"params": {
+						"assetId": "资产ID"
+					},
+					"returns": {
+						"_0": "抵押品信息结构"
+					}
+				},
+				"getUserCollaterals(address)": {
+					"details": "获取用户的所有抵押资产",
+					"params": {
+						"user": "用户地址"
+					},
+					"returns": {
+						"_0": "用户抵押的资产ID数组"
+					}
+				},
+				"liquidate(uint256)": {
+					"details": "清算抵押不足的资产",
+					"params": {
+						"assetId": "资产NFT ID"
+					}
+				},
+				"mintWithCollateral(uint256,uint256)": {
+					"details": "使用资产NFT作为抵押品铸造通证",
+					"params": {
+						"amount": "要铸造的通证数量",
+						"assetId": "资产NFT ID"
+					},
+					"returns": {
+						"_0": "success 操作是否成功"
+					}
+				},
+				"name()": {
+					"details": "返回通证的名称"
+				},
+				"redeemCollateral(uint256,uint256)": {
+					"details": "偿还通证并赎回抵押品",
+					"params": {
+						"amount": "要偿还的通证数量",
+						"assetId": "资产NFT ID"
+					},
+					"returns": {
+						"_0": "success 操作是否成功"
+					}
+				},
+				"registry()": {
+					"details": "获取注册表合约地址",
+					"returns": {
+						"_0": "资产注册表合约地址"
+					}
+				},
+				"symbol()": {
+					"details": "返回通证的符号"
+				},
+				"totalSupply()": {
+					"details": "返回通证的总供应量"
+				},
+				"transfer(address,uint256)": {
+					"details": "将`amount`通证从调用者账户转移到`to`账户 返回一个布尔值表示操作是否成功 触发 {Transfer} 事件"
+				},
+				"transferFrom(address,address,uint256)": {
+					"details": "使用授权机制从`from`账户转移`amount`通证到`to`账户 然后从调用者的授权额度中扣除`amount` 返回一个布尔值表示操作是否成功 触发 {Transfer} 事件"
+				},
+				"updateCollateralRatio(uint256)": {
+					"details": "更新抵押率（仅所有者）",
+					"params": {
+						"newRatio": "新的抵押率"
+					}
+				}
+			},
+			"title": "IAssetToken",
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"contracts/interfaces/IAssetToken.sol": "IAssetToken"
+		},
+		"evmVersion": "prague",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"contracts/interfaces/IAssetToken.sol": {
+			"keccak256": "0xa5a1482c159577df592cffa6f325ef24b34364ce99b0e73ca29395c04e0ebfe7",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://a5ecc57ecf8fbe1d56e6d80d3540b566c82c69122b0ab060e28639155606a66e",
+				"dweb:/ipfs/QmTq4M2X73Mtk3orefBF2Th1ZaHTv5iP1CKqtxjSeaXiFt"
+			]
+		},
+		"contracts/interfaces/IERC20.sol": {
+			"keccak256": "0x40e108373df9c4de284a2a484bb0013fc8cd8c36c6109ab6618c5ad7229fc9cc",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://65de327cf43243ef170d63b33c9297f14f00178a458014b9c1a83fd824b94df3",
+				"dweb:/ipfs/QmNs5bNnbmK8QL8C9QSfkmjJT2iawsTQ8yHCwSPFKZtQjh"
+			]
+		},
+		"contracts/interfaces/IERC20Metadata.sol": {
+			"keccak256": "0x4c5898d55076afcfd3fa13f767aa97d80e9e9eb4b86f1561d96518430b14a466",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://872da6a2d46497c646e5acc982ee1eb238bcd99c82cb9e5cd0a4f5ac16f821d2",
+				"dweb:/ipfs/QmTFmVmZrNUs8Df6Y5mUPeRQhCojn4nD2Pn6kbngs9hvC7"
+			]
+		},
+		"contracts/interfaces/IOracleData.sol": {
+			"keccak256": "0xbc31cbdb4c0969b6d33a9561e9b686c5391e269d5aea52109e183155f762aa42",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://867eb30ea17d19e2d1fbd91371f514827d7035a4ffa5f3a50ee759afcfc48570",
+				"dweb:/ipfs/QmRe3hpXFa3ged9zmMnseuzBMEd8nAM4E3iD4KmtdGHSeK"
+			]
+		},
+		"contracts/interfaces/ITABRegistry.sol": {
+			"keccak256": "0xa0b0a34f726239b43ed4db89dc8b4dba78faaae4510e9731f19554e1d680c6ba",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://ed1253e5b7c8fd36dd548b3867cc46e21e9609e70d4ff316ae87022cc3f3187b",
+				"dweb:/ipfs/QmQvTPMGdqVZGi9z3XvQsfRCGMqxzK6QUh9VvfHG8jG9v4"
+			]
+		}
+	},
+	"version": 1
+}

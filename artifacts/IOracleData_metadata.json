@@ -1,0 +1,347 @@
+{
+	"compiler": {
+		"version": "0.8.30+commit.73712a01"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "uint256",
+						"name": "assetId",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "newValue",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "bool",
+						"name": "isActive",
+						"type": "bool"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "oracle",
+						"type": "address"
+					}
+				],
+				"name": "AssetDataUpdated",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "oracle",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "bool",
+						"name": "authorized",
+						"type": "bool"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "by",
+						"type": "address"
+					}
+				],
+				"name": "OracleAuthorizationChanged",
+				"type": "event"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "oracle",
+						"type": "address"
+					}
+				],
+				"name": "addAuthorizedOracle",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256[]",
+						"name": "assetIds",
+						"type": "uint256[]"
+					},
+					{
+						"internalType": "uint256[]",
+						"name": "newValues",
+						"type": "uint256[]"
+					},
+					{
+						"internalType": "bool[]",
+						"name": "activeStatuses",
+						"type": "bool[]"
+					}
+				],
+				"name": "batchUpdateAssetData",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "assetId",
+						"type": "uint256"
+					}
+				],
+				"name": "getAssetData",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "uint256",
+								"name": "value",
+								"type": "uint256"
+							},
+							{
+								"internalType": "bool",
+								"name": "isActive",
+								"type": "bool"
+							},
+							{
+								"internalType": "uint256",
+								"name": "lastUpdated",
+								"type": "uint256"
+							},
+							{
+								"internalType": "address",
+								"name": "updatedBy",
+								"type": "address"
+							}
+						],
+						"internalType": "struct IOracleData.AssetData",
+						"name": "",
+						"type": "tuple"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "assetId",
+						"type": "uint256"
+					}
+				],
+				"name": "getAssetStatus",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "assetId",
+						"type": "uint256"
+					}
+				],
+				"name": "getAssetValue",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "oracle",
+						"type": "address"
+					}
+				],
+				"name": "isAuthorizedOracle",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "oracle",
+						"type": "address"
+					}
+				],
+				"name": "removeAuthorizedOracle",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "assetId",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "newValue",
+						"type": "uint256"
+					},
+					{
+						"internalType": "bool",
+						"name": "isActive",
+						"type": "bool"
+					}
+				],
+				"name": "updateAssetData",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"details": "预言机数据接口 定义资产数据管理和预言机授权的标准接口",
+			"events": {
+				"AssetDataUpdated(uint256,uint256,bool,address)": {
+					"details": "当资产数据更新时触发"
+				},
+				"OracleAuthorizationChanged(address,bool,address)": {
+					"details": "当预言机授权状态改变时触发"
+				}
+			},
+			"kind": "dev",
+			"methods": {
+				"addAuthorizedOracle(address)": {
+					"details": "添加授权预言机",
+					"params": {
+						"oracle": "要授权的预言机地址"
+					}
+				},
+				"batchUpdateAssetData(uint256[],uint256[],bool[])": {
+					"details": "批量更新资产数据",
+					"params": {
+						"activeStatuses": "资产活跃状态数组",
+						"assetIds": "资产ID数组",
+						"newValues": "新的资产价值数组"
+					}
+				},
+				"getAssetData(uint256)": {
+					"details": "获取完整的资产数据",
+					"params": {
+						"assetId": "资产ID"
+					},
+					"returns": {
+						"_0": "完整的资产数据结构"
+					}
+				},
+				"getAssetStatus(uint256)": {
+					"details": "获取资产状态",
+					"params": {
+						"assetId": "资产ID"
+					},
+					"returns": {
+						"_0": "资产是否活跃"
+					}
+				},
+				"getAssetValue(uint256)": {
+					"details": "获取资产价值",
+					"params": {
+						"assetId": "资产ID"
+					},
+					"returns": {
+						"_0": "资产当前价值"
+					}
+				},
+				"isAuthorizedOracle(address)": {
+					"details": "检查地址是否为授权预言机",
+					"params": {
+						"oracle": "要检查的地址"
+					},
+					"returns": {
+						"_0": "是否为授权预言机"
+					}
+				},
+				"removeAuthorizedOracle(address)": {
+					"details": "移除授权预言机",
+					"params": {
+						"oracle": "要移除的预言机地址"
+					}
+				},
+				"updateAssetData(uint256,uint256,bool)": {
+					"details": "更新单个资产数据",
+					"params": {
+						"assetId": "资产ID",
+						"isActive": "资产是否活跃",
+						"newValue": "新的资产价值"
+					}
+				}
+			},
+			"title": "IOracleData",
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"contracts/interfaces/IOracleData.sol": "IOracleData"
+		},
+		"evmVersion": "prague",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"contracts/interfaces/IOracleData.sol": {
+			"keccak256": "0xbc31cbdb4c0969b6d33a9561e9b686c5391e269d5aea52109e183155f762aa42",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://867eb30ea17d19e2d1fbd91371f514827d7035a4ffa5f3a50ee759afcfc48570",
+				"dweb:/ipfs/QmRe3hpXFa3ged9zmMnseuzBMEd8nAM4E3iD4KmtdGHSeK"
+			]
+		}
+	},
+	"version": 1
+}

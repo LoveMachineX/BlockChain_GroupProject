@@ -1,0 +1,1577 @@
+{
+	"id": "417fe04e288490a1858a7861496bf173",
+	"_format": "hh-sol-build-info-1",
+	"solcVersion": "0.8.30",
+	"solcLongVersion": "0.8.30+commit.73712a01",
+	"input": {
+		"language": "Solidity",
+		"settings": {
+			"optimizer": {
+				"enabled": true,
+				"runs": 200
+			},
+			"outputSelection": {
+				"*": {
+					"": [
+						"ast"
+					],
+					"*": [
+						"abi",
+						"metadata",
+						"devdoc",
+						"userdoc",
+						"storageLayout",
+						"evm.legacyAssembly",
+						"evm.bytecode",
+						"evm.deployedBytecode",
+						"evm.methodIdentifiers",
+						"evm.gasEstimates",
+						"evm.assembly"
+					]
+				}
+			},
+			"remappings": []
+		},
+		"sources": {
+			"contracts/interfaces/IOracleData.sol": {
+				"content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\n\r\n/**\r\n * @title IOracleData\r\n * @dev 预言机数据接口\r\n * 定义资产数据管理和预言机授权的标准接口\r\n */\r\ninterface IOracleData {\r\n    /**\r\n     * @dev 资产数据结构\r\n     */\r\n    struct AssetData {\r\n        uint256 value;\r\n        bool isActive;\r\n        uint256 lastUpdated;\r\n        address updatedBy;\r\n    }\r\n\r\n    /**\r\n     * @dev 当资产数据更新时触发\r\n     */\r\n    event AssetDataUpdated(\r\n        uint256 indexed assetId,\r\n        uint256 newValue,\r\n        bool isActive,\r\n        address indexed oracle\r\n    );\r\n\r\n    /**\r\n     * @dev 当预言机授权状态改变时触发\r\n     */\r\n    event OracleAuthorizationChanged(\r\n        address indexed oracle,\r\n        bool authorized,\r\n        address indexed by\r\n    );\r\n\r\n    /**\r\n     * @dev 更新单个资产数据\r\n     * @param assetId 资产ID\r\n     * @param newValue 新的资产价值\r\n     * @param isActive 资产是否活跃\r\n     */\r\n    function updateAssetData(\r\n        uint256 assetId,\r\n        uint256 newValue,\r\n        bool isActive\r\n    ) external;\r\n\r\n    /**\r\n     * @dev 批量更新资产数据\r\n     * @param assetIds 资产ID数组\r\n     * @param newValues 新的资产价值数组\r\n     * @param activeStatuses 资产活跃状态数组\r\n     */\r\n    function batchUpdateAssetData(\r\n        uint256[] calldata assetIds,\r\n        uint256[] calldata newValues,\r\n        bool[] calldata activeStatuses\r\n    ) external;\r\n\r\n    /**\r\n     * @dev 获取资产价值\r\n     * @param assetId 资产ID\r\n     * @return 资产当前价值\r\n     */\r\n    function getAssetValue(uint256 assetId) external view returns (uint256);\r\n\r\n    /**\r\n     * @dev 获取资产状态\r\n     * @param assetId 资产ID\r\n     * @return 资产是否活跃\r\n     */\r\n    function getAssetStatus(uint256 assetId) external view returns (bool);\r\n\r\n    /**\r\n     * @dev 获取完整的资产数据\r\n     * @param assetId 资产ID\r\n     * @return 完整的资产数据结构\r\n     */\r\n    function getAssetData(uint256 assetId) external view returns (AssetData memory);\r\n\r\n    /**\r\n     * @dev 检查地址是否为授权预言机\r\n     * @param oracle 要检查的地址\r\n     * @return 是否为授权预言机\r\n     */\r\n    function isAuthorizedOracle(address oracle) external view returns (bool);\r\n\r\n    /**\r\n     * @dev 添加授权预言机\r\n     * @param oracle 要授权的预言机地址\r\n     */\r\n    function addAuthorizedOracle(address oracle) external;\r\n\r\n    /**\r\n     * @dev 移除授权预言机\r\n     * @param oracle 要移除的预言机地址\r\n     */\r\n    function removeAuthorizedOracle(address oracle) external;\r\n}"
+			}
+		}
+	},
+	"output": {
+		"contracts": {
+			"contracts/interfaces/IOracleData.sol": {
+				"IOracleData": {
+					"abi": [
+						{
+							"anonymous": false,
+							"inputs": [
+								{
+									"indexed": true,
+									"internalType": "uint256",
+									"name": "assetId",
+									"type": "uint256"
+								},
+								{
+									"indexed": false,
+									"internalType": "uint256",
+									"name": "newValue",
+									"type": "uint256"
+								},
+								{
+									"indexed": false,
+									"internalType": "bool",
+									"name": "isActive",
+									"type": "bool"
+								},
+								{
+									"indexed": true,
+									"internalType": "address",
+									"name": "oracle",
+									"type": "address"
+								}
+							],
+							"name": "AssetDataUpdated",
+							"type": "event"
+						},
+						{
+							"anonymous": false,
+							"inputs": [
+								{
+									"indexed": true,
+									"internalType": "address",
+									"name": "oracle",
+									"type": "address"
+								},
+								{
+									"indexed": false,
+									"internalType": "bool",
+									"name": "authorized",
+									"type": "bool"
+								},
+								{
+									"indexed": true,
+									"internalType": "address",
+									"name": "by",
+									"type": "address"
+								}
+							],
+							"name": "OracleAuthorizationChanged",
+							"type": "event"
+						},
+						{
+							"inputs": [
+								{
+									"internalType": "address",
+									"name": "oracle",
+									"type": "address"
+								}
+							],
+							"name": "addAuthorizedOracle",
+							"outputs": [],
+							"stateMutability": "nonpayable",
+							"type": "function"
+						},
+						{
+							"inputs": [
+								{
+									"internalType": "uint256[]",
+									"name": "assetIds",
+									"type": "uint256[]"
+								},
+								{
+									"internalType": "uint256[]",
+									"name": "newValues",
+									"type": "uint256[]"
+								},
+								{
+									"internalType": "bool[]",
+									"name": "activeStatuses",
+									"type": "bool[]"
+								}
+							],
+							"name": "batchUpdateAssetData",
+							"outputs": [],
+							"stateMutability": "nonpayable",
+							"type": "function"
+						},
+						{
+							"inputs": [
+								{
+									"internalType": "uint256",
+									"name": "assetId",
+									"type": "uint256"
+								}
+							],
+							"name": "getAssetData",
+							"outputs": [
+								{
+									"components": [
+										{
+											"internalType": "uint256",
+											"name": "value",
+											"type": "uint256"
+										},
+										{
+											"internalType": "bool",
+											"name": "isActive",
+											"type": "bool"
+										},
+										{
+											"internalType": "uint256",
+											"name": "lastUpdated",
+											"type": "uint256"
+										},
+										{
+											"internalType": "address",
+											"name": "updatedBy",
+											"type": "address"
+										}
+									],
+									"internalType": "struct IOracleData.AssetData",
+									"name": "",
+									"type": "tuple"
+								}
+							],
+							"stateMutability": "view",
+							"type": "function"
+						},
+						{
+							"inputs": [
+								{
+									"internalType": "uint256",
+									"name": "assetId",
+									"type": "uint256"
+								}
+							],
+							"name": "getAssetStatus",
+							"outputs": [
+								{
+									"internalType": "bool",
+									"name": "",
+									"type": "bool"
+								}
+							],
+							"stateMutability": "view",
+							"type": "function"
+						},
+						{
+							"inputs": [
+								{
+									"internalType": "uint256",
+									"name": "assetId",
+									"type": "uint256"
+								}
+							],
+							"name": "getAssetValue",
+							"outputs": [
+								{
+									"internalType": "uint256",
+									"name": "",
+									"type": "uint256"
+								}
+							],
+							"stateMutability": "view",
+							"type": "function"
+						},
+						{
+							"inputs": [
+								{
+									"internalType": "address",
+									"name": "oracle",
+									"type": "address"
+								}
+							],
+							"name": "isAuthorizedOracle",
+							"outputs": [
+								{
+									"internalType": "bool",
+									"name": "",
+									"type": "bool"
+								}
+							],
+							"stateMutability": "view",
+							"type": "function"
+						},
+						{
+							"inputs": [
+								{
+									"internalType": "address",
+									"name": "oracle",
+									"type": "address"
+								}
+							],
+							"name": "removeAuthorizedOracle",
+							"outputs": [],
+							"stateMutability": "nonpayable",
+							"type": "function"
+						},
+						{
+							"inputs": [
+								{
+									"internalType": "uint256",
+									"name": "assetId",
+									"type": "uint256"
+								},
+								{
+									"internalType": "uint256",
+									"name": "newValue",
+									"type": "uint256"
+								},
+								{
+									"internalType": "bool",
+									"name": "isActive",
+									"type": "bool"
+								}
+							],
+							"name": "updateAssetData",
+							"outputs": [],
+							"stateMutability": "nonpayable",
+							"type": "function"
+						}
+					],
+					"devdoc": {
+						"details": "预言机数据接口 定义资产数据管理和预言机授权的标准接口",
+						"events": {
+							"AssetDataUpdated(uint256,uint256,bool,address)": {
+								"details": "当资产数据更新时触发"
+							},
+							"OracleAuthorizationChanged(address,bool,address)": {
+								"details": "当预言机授权状态改变时触发"
+							}
+						},
+						"kind": "dev",
+						"methods": {
+							"addAuthorizedOracle(address)": {
+								"details": "添加授权预言机",
+								"params": {
+									"oracle": "要授权的预言机地址"
+								}
+							},
+							"batchUpdateAssetData(uint256[],uint256[],bool[])": {
+								"details": "批量更新资产数据",
+								"params": {
+									"activeStatuses": "资产活跃状态数组",
+									"assetIds": "资产ID数组",
+									"newValues": "新的资产价值数组"
+								}
+							},
+							"getAssetData(uint256)": {
+								"details": "获取完整的资产数据",
+								"params": {
+									"assetId": "资产ID"
+								},
+								"returns": {
+									"_0": "完整的资产数据结构"
+								}
+							},
+							"getAssetStatus(uint256)": {
+								"details": "获取资产状态",
+								"params": {
+									"assetId": "资产ID"
+								},
+								"returns": {
+									"_0": "资产是否活跃"
+								}
+							},
+							"getAssetValue(uint256)": {
+								"details": "获取资产价值",
+								"params": {
+									"assetId": "资产ID"
+								},
+								"returns": {
+									"_0": "资产当前价值"
+								}
+							},
+							"isAuthorizedOracle(address)": {
+								"details": "检查地址是否为授权预言机",
+								"params": {
+									"oracle": "要检查的地址"
+								},
+								"returns": {
+									"_0": "是否为授权预言机"
+								}
+							},
+							"removeAuthorizedOracle(address)": {
+								"details": "移除授权预言机",
+								"params": {
+									"oracle": "要移除的预言机地址"
+								}
+							},
+							"updateAssetData(uint256,uint256,bool)": {
+								"details": "更新单个资产数据",
+								"params": {
+									"assetId": "资产ID",
+									"isActive": "资产是否活跃",
+									"newValue": "新的资产价值"
+								}
+							}
+						},
+						"title": "IOracleData",
+						"version": 1
+					},
+					"evm": {
+						"assembly": "",
+						"bytecode": {
+							"functionDebugData": {},
+							"generatedSources": [],
+							"linkReferences": {},
+							"object": "",
+							"opcodes": "",
+							"sourceMap": ""
+						},
+						"deployedBytecode": {
+							"functionDebugData": {},
+							"generatedSources": [],
+							"immutableReferences": {},
+							"linkReferences": {},
+							"object": "",
+							"opcodes": "",
+							"sourceMap": ""
+						},
+						"gasEstimates": null,
+						"legacyAssembly": null,
+						"methodIdentifiers": {
+							"addAuthorizedOracle(address)": "a37202a8",
+							"batchUpdateAssetData(uint256[],uint256[],bool[])": "105375d6",
+							"getAssetData(uint256)": "7d1108f5",
+							"getAssetStatus(uint256)": "823a65f5",
+							"getAssetValue(uint256)": "05c12a46",
+							"isAuthorizedOracle(address)": "bfe609da",
+							"removeAuthorizedOracle(address)": "88205b57",
+							"updateAssetData(uint256,uint256,bool)": "fd490dd0"
+						}
+					},
+					"metadata": "{\"compiler\":{\"version\":\"0.8.30+commit.73712a01\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"uint256\",\"name\":\"assetId\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"newValue\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"bool\",\"name\":\"isActive\",\"type\":\"bool\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"oracle\",\"type\":\"address\"}],\"name\":\"AssetDataUpdated\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"oracle\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"bool\",\"name\":\"authorized\",\"type\":\"bool\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"by\",\"type\":\"address\"}],\"name\":\"OracleAuthorizationChanged\",\"type\":\"event\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"oracle\",\"type\":\"address\"}],\"name\":\"addAuthorizedOracle\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256[]\",\"name\":\"assetIds\",\"type\":\"uint256[]\"},{\"internalType\":\"uint256[]\",\"name\":\"newValues\",\"type\":\"uint256[]\"},{\"internalType\":\"bool[]\",\"name\":\"activeStatuses\",\"type\":\"bool[]\"}],\"name\":\"batchUpdateAssetData\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"assetId\",\"type\":\"uint256\"}],\"name\":\"getAssetData\",\"outputs\":[{\"components\":[{\"internalType\":\"uint256\",\"name\":\"value\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"isActive\",\"type\":\"bool\"},{\"internalType\":\"uint256\",\"name\":\"lastUpdated\",\"type\":\"uint256\"},{\"internalType\":\"address\",\"name\":\"updatedBy\",\"type\":\"address\"}],\"internalType\":\"struct IOracleData.AssetData\",\"name\":\"\",\"type\":\"tuple\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"assetId\",\"type\":\"uint256\"}],\"name\":\"getAssetStatus\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"assetId\",\"type\":\"uint256\"}],\"name\":\"getAssetValue\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"oracle\",\"type\":\"address\"}],\"name\":\"isAuthorizedOracle\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"oracle\",\"type\":\"address\"}],\"name\":\"removeAuthorizedOracle\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"assetId\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"newValue\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"isActive\",\"type\":\"bool\"}],\"name\":\"updateAssetData\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"details\":\"\\u9884\\u8a00\\u673a\\u6570\\u636e\\u63a5\\u53e3 \\u5b9a\\u4e49\\u8d44\\u4ea7\\u6570\\u636e\\u7ba1\\u7406\\u548c\\u9884\\u8a00\\u673a\\u6388\\u6743\\u7684\\u6807\\u51c6\\u63a5\\u53e3\",\"events\":{\"AssetDataUpdated(uint256,uint256,bool,address)\":{\"details\":\"\\u5f53\\u8d44\\u4ea7\\u6570\\u636e\\u66f4\\u65b0\\u65f6\\u89e6\\u53d1\"},\"OracleAuthorizationChanged(address,bool,address)\":{\"details\":\"\\u5f53\\u9884\\u8a00\\u673a\\u6388\\u6743\\u72b6\\u6001\\u6539\\u53d8\\u65f6\\u89e6\\u53d1\"}},\"kind\":\"dev\",\"methods\":{\"addAuthorizedOracle(address)\":{\"details\":\"\\u6dfb\\u52a0\\u6388\\u6743\\u9884\\u8a00\\u673a\",\"params\":{\"oracle\":\"\\u8981\\u6388\\u6743\\u7684\\u9884\\u8a00\\u673a\\u5730\\u5740\"}},\"batchUpdateAssetData(uint256[],uint256[],bool[])\":{\"details\":\"\\u6279\\u91cf\\u66f4\\u65b0\\u8d44\\u4ea7\\u6570\\u636e\",\"params\":{\"activeStatuses\":\"\\u8d44\\u4ea7\\u6d3b\\u8dc3\\u72b6\\u6001\\u6570\\u7ec4\",\"assetIds\":\"\\u8d44\\u4ea7ID\\u6570\\u7ec4\",\"newValues\":\"\\u65b0\\u7684\\u8d44\\u4ea7\\u4ef7\\u503c\\u6570\\u7ec4\"}},\"getAssetData(uint256)\":{\"details\":\"\\u83b7\\u53d6\\u5b8c\\u6574\\u7684\\u8d44\\u4ea7\\u6570\\u636e\",\"params\":{\"assetId\":\"\\u8d44\\u4ea7ID\"},\"returns\":{\"_0\":\"\\u5b8c\\u6574\\u7684\\u8d44\\u4ea7\\u6570\\u636e\\u7ed3\\u6784\"}},\"getAssetStatus(uint256)\":{\"details\":\"\\u83b7\\u53d6\\u8d44\\u4ea7\\u72b6\\u6001\",\"params\":{\"assetId\":\"\\u8d44\\u4ea7ID\"},\"returns\":{\"_0\":\"\\u8d44\\u4ea7\\u662f\\u5426\\u6d3b\\u8dc3\"}},\"getAssetValue(uint256)\":{\"details\":\"\\u83b7\\u53d6\\u8d44\\u4ea7\\u4ef7\\u503c\",\"params\":{\"assetId\":\"\\u8d44\\u4ea7ID\"},\"returns\":{\"_0\":\"\\u8d44\\u4ea7\\u5f53\\u524d\\u4ef7\\u503c\"}},\"isAuthorizedOracle(address)\":{\"details\":\"\\u68c0\\u67e5\\u5730\\u5740\\u662f\\u5426\\u4e3a\\u6388\\u6743\\u9884\\u8a00\\u673a\",\"params\":{\"oracle\":\"\\u8981\\u68c0\\u67e5\\u7684\\u5730\\u5740\"},\"returns\":{\"_0\":\"\\u662f\\u5426\\u4e3a\\u6388\\u6743\\u9884\\u8a00\\u673a\"}},\"removeAuthorizedOracle(address)\":{\"details\":\"\\u79fb\\u9664\\u6388\\u6743\\u9884\\u8a00\\u673a\",\"params\":{\"oracle\":\"\\u8981\\u79fb\\u9664\\u7684\\u9884\\u8a00\\u673a\\u5730\\u5740\"}},\"updateAssetData(uint256,uint256,bool)\":{\"details\":\"\\u66f4\\u65b0\\u5355\\u4e2a\\u8d44\\u4ea7\\u6570\\u636e\",\"params\":{\"assetId\":\"\\u8d44\\u4ea7ID\",\"isActive\":\"\\u8d44\\u4ea7\\u662f\\u5426\\u6d3b\\u8dc3\",\"newValue\":\"\\u65b0\\u7684\\u8d44\\u4ea7\\u4ef7\\u503c\"}}},\"title\":\"IOracleData\",\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/interfaces/IOracleData.sol\":\"IOracleData\"},\"evmVersion\":\"prague\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\"},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[]},\"sources\":{\"contracts/interfaces/IOracleData.sol\":{\"keccak256\":\"0xbc31cbdb4c0969b6d33a9561e9b686c5391e269d5aea52109e183155f762aa42\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://867eb30ea17d19e2d1fbd91371f514827d7035a4ffa5f3a50ee759afcfc48570\",\"dweb:/ipfs/QmRe3hpXFa3ged9zmMnseuzBMEd8nAM4E3iD4KmtdGHSeK\"]}},\"version\":1}",
+					"storageLayout": {
+						"storage": [],
+						"types": null
+					},
+					"userdoc": {
+						"kind": "user",
+						"methods": {},
+						"version": 1
+					}
+				}
+			}
+		},
+		"sources": {
+			"contracts/interfaces/IOracleData.sol": {
+				"ast": {
+					"absolutePath": "contracts/interfaces/IOracleData.sol",
+					"exportedSymbols": {
+						"IOracleData": [
+							101
+						]
+					},
+					"id": 102,
+					"license": "MIT",
+					"nodeType": "SourceUnit",
+					"nodes": [
+						{
+							"id": 1,
+							"literals": [
+								"solidity",
+								"^",
+								"0.8",
+								".30"
+							],
+							"nodeType": "PragmaDirective",
+							"src": "33:24:0"
+						},
+						{
+							"abstract": false,
+							"baseContracts": [],
+							"canonicalName": "IOracleData",
+							"contractDependencies": [],
+							"contractKind": "interface",
+							"documentation": {
+								"id": 2,
+								"nodeType": "StructuredDocumentation",
+								"src": "61:124:0",
+								"text": " @title IOracleData\n @dev 预言机数据接口\n 定义资产数据管理和预言机授权的标准接口"
+							},
+							"fullyImplemented": false,
+							"id": 101,
+							"linearizedBaseContracts": [
+								101
+							],
+							"name": "IOracleData",
+							"nameLocation": "197:11:0",
+							"nodeType": "ContractDefinition",
+							"nodes": [
+								{
+									"canonicalName": "IOracleData.AssetData",
+									"documentation": {
+										"id": 3,
+										"nodeType": "StructuredDocumentation",
+										"src": "216:44:0",
+										"text": " @dev 资产数据结构"
+									},
+									"id": 12,
+									"members": [
+										{
+											"constant": false,
+											"id": 5,
+											"mutability": "mutable",
+											"name": "value",
+											"nameLocation": "302:5:0",
+											"nodeType": "VariableDeclaration",
+											"scope": 12,
+											"src": "294:13:0",
+											"stateVariable": false,
+											"storageLocation": "default",
+											"typeDescriptions": {
+												"typeIdentifier": "t_uint256",
+												"typeString": "uint256"
+											},
+											"typeName": {
+												"id": 4,
+												"name": "uint256",
+												"nodeType": "ElementaryTypeName",
+												"src": "294:7:0",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint256",
+													"typeString": "uint256"
+												}
+											},
+											"visibility": "internal"
+										},
+										{
+											"constant": false,
+											"id": 7,
+											"mutability": "mutable",
+											"name": "isActive",
+											"nameLocation": "323:8:0",
+											"nodeType": "VariableDeclaration",
+											"scope": 12,
+											"src": "318:13:0",
+											"stateVariable": false,
+											"storageLocation": "default",
+											"typeDescriptions": {
+												"typeIdentifier": "t_bool",
+												"typeString": "bool"
+											},
+											"typeName": {
+												"id": 6,
+												"name": "bool",
+												"nodeType": "ElementaryTypeName",
+												"src": "318:4:0",
+												"typeDescriptions": {
+													"typeIdentifier": "t_bool",
+													"typeString": "bool"
+												}
+											},
+											"visibility": "internal"
+										},
+										{
+											"constant": false,
+											"id": 9,
+											"mutability": "mutable",
+											"name": "lastUpdated",
+											"nameLocation": "350:11:0",
+											"nodeType": "VariableDeclaration",
+											"scope": 12,
+											"src": "342:19:0",
+											"stateVariable": false,
+											"storageLocation": "default",
+											"typeDescriptions": {
+												"typeIdentifier": "t_uint256",
+												"typeString": "uint256"
+											},
+											"typeName": {
+												"id": 8,
+												"name": "uint256",
+												"nodeType": "ElementaryTypeName",
+												"src": "342:7:0",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint256",
+													"typeString": "uint256"
+												}
+											},
+											"visibility": "internal"
+										},
+										{
+											"constant": false,
+											"id": 11,
+											"mutability": "mutable",
+											"name": "updatedBy",
+											"nameLocation": "380:9:0",
+											"nodeType": "VariableDeclaration",
+											"scope": 12,
+											"src": "372:17:0",
+											"stateVariable": false,
+											"storageLocation": "default",
+											"typeDescriptions": {
+												"typeIdentifier": "t_address",
+												"typeString": "address"
+											},
+											"typeName": {
+												"id": 10,
+												"name": "address",
+												"nodeType": "ElementaryTypeName",
+												"src": "372:7:0",
+												"stateMutability": "nonpayable",
+												"typeDescriptions": {
+													"typeIdentifier": "t_address",
+													"typeString": "address"
+												}
+											},
+											"visibility": "internal"
+										}
+									],
+									"name": "AssetData",
+									"nameLocation": "273:9:0",
+									"nodeType": "StructDefinition",
+									"scope": 101,
+									"src": "266:131:0",
+									"visibility": "public"
+								},
+								{
+									"anonymous": false,
+									"documentation": {
+										"id": 13,
+										"nodeType": "StructuredDocumentation",
+										"src": "405:56:0",
+										"text": " @dev 当资产数据更新时触发"
+									},
+									"eventSelector": "be4f9b87371cf0e21a8f62fde0405e799a8bac6435c41d245d129b27c9c58b43",
+									"id": 23,
+									"name": "AssetDataUpdated",
+									"nameLocation": "473:16:0",
+									"nodeType": "EventDefinition",
+									"parameters": {
+										"id": 22,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 15,
+												"indexed": true,
+												"mutability": "mutable",
+												"name": "assetId",
+												"nameLocation": "516:7:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 23,
+												"src": "500:23:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint256",
+													"typeString": "uint256"
+												},
+												"typeName": {
+													"id": 14,
+													"name": "uint256",
+													"nodeType": "ElementaryTypeName",
+													"src": "500:7:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_uint256",
+														"typeString": "uint256"
+													}
+												},
+												"visibility": "internal"
+											},
+											{
+												"constant": false,
+												"id": 17,
+												"indexed": false,
+												"mutability": "mutable",
+												"name": "newValue",
+												"nameLocation": "542:8:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 23,
+												"src": "534:16:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint256",
+													"typeString": "uint256"
+												},
+												"typeName": {
+													"id": 16,
+													"name": "uint256",
+													"nodeType": "ElementaryTypeName",
+													"src": "534:7:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_uint256",
+														"typeString": "uint256"
+													}
+												},
+												"visibility": "internal"
+											},
+											{
+												"constant": false,
+												"id": 19,
+												"indexed": false,
+												"mutability": "mutable",
+												"name": "isActive",
+												"nameLocation": "566:8:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 23,
+												"src": "561:13:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_bool",
+													"typeString": "bool"
+												},
+												"typeName": {
+													"id": 18,
+													"name": "bool",
+													"nodeType": "ElementaryTypeName",
+													"src": "561:4:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_bool",
+														"typeString": "bool"
+													}
+												},
+												"visibility": "internal"
+											},
+											{
+												"constant": false,
+												"id": 21,
+												"indexed": true,
+												"mutability": "mutable",
+												"name": "oracle",
+												"nameLocation": "601:6:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 23,
+												"src": "585:22:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_address",
+													"typeString": "address"
+												},
+												"typeName": {
+													"id": 20,
+													"name": "address",
+													"nodeType": "ElementaryTypeName",
+													"src": "585:7:0",
+													"stateMutability": "nonpayable",
+													"typeDescriptions": {
+														"typeIdentifier": "t_address",
+														"typeString": "address"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "489:125:0"
+									},
+									"src": "467:148:0"
+								},
+								{
+									"anonymous": false,
+									"documentation": {
+										"id": 24,
+										"nodeType": "StructuredDocumentation",
+										"src": "623:65:0",
+										"text": " @dev 当预言机授权状态改变时触发"
+									},
+									"eventSelector": "6fd3dbb2a568b070e41fb5ac3d1c56b3e7192d691aca88ac0de0a729b67858dd",
+									"id": 32,
+									"name": "OracleAuthorizationChanged",
+									"nameLocation": "700:26:0",
+									"nodeType": "EventDefinition",
+									"parameters": {
+										"id": 31,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 26,
+												"indexed": true,
+												"mutability": "mutable",
+												"name": "oracle",
+												"nameLocation": "753:6:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 32,
+												"src": "737:22:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_address",
+													"typeString": "address"
+												},
+												"typeName": {
+													"id": 25,
+													"name": "address",
+													"nodeType": "ElementaryTypeName",
+													"src": "737:7:0",
+													"stateMutability": "nonpayable",
+													"typeDescriptions": {
+														"typeIdentifier": "t_address",
+														"typeString": "address"
+													}
+												},
+												"visibility": "internal"
+											},
+											{
+												"constant": false,
+												"id": 28,
+												"indexed": false,
+												"mutability": "mutable",
+												"name": "authorized",
+												"nameLocation": "775:10:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 32,
+												"src": "770:15:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_bool",
+													"typeString": "bool"
+												},
+												"typeName": {
+													"id": 27,
+													"name": "bool",
+													"nodeType": "ElementaryTypeName",
+													"src": "770:4:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_bool",
+														"typeString": "bool"
+													}
+												},
+												"visibility": "internal"
+											},
+											{
+												"constant": false,
+												"id": 30,
+												"indexed": true,
+												"mutability": "mutable",
+												"name": "by",
+												"nameLocation": "812:2:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 32,
+												"src": "796:18:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_address",
+													"typeString": "address"
+												},
+												"typeName": {
+													"id": 29,
+													"name": "address",
+													"nodeType": "ElementaryTypeName",
+													"src": "796:7:0",
+													"stateMutability": "nonpayable",
+													"typeDescriptions": {
+														"typeIdentifier": "t_address",
+														"typeString": "address"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "726:95:0"
+									},
+									"src": "694:128:0"
+								},
+								{
+									"documentation": {
+										"id": 33,
+										"nodeType": "StructuredDocumentation",
+										"src": "830:168:0",
+										"text": " @dev 更新单个资产数据\n @param assetId 资产ID\n @param newValue 新的资产价值\n @param isActive 资产是否活跃"
+									},
+									"functionSelector": "fd490dd0",
+									"id": 42,
+									"implemented": false,
+									"kind": "function",
+									"modifiers": [],
+									"name": "updateAssetData",
+									"nameLocation": "1013:15:0",
+									"nodeType": "FunctionDefinition",
+									"parameters": {
+										"id": 40,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 35,
+												"mutability": "mutable",
+												"name": "assetId",
+												"nameLocation": "1047:7:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 42,
+												"src": "1039:15:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint256",
+													"typeString": "uint256"
+												},
+												"typeName": {
+													"id": 34,
+													"name": "uint256",
+													"nodeType": "ElementaryTypeName",
+													"src": "1039:7:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_uint256",
+														"typeString": "uint256"
+													}
+												},
+												"visibility": "internal"
+											},
+											{
+												"constant": false,
+												"id": 37,
+												"mutability": "mutable",
+												"name": "newValue",
+												"nameLocation": "1073:8:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 42,
+												"src": "1065:16:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint256",
+													"typeString": "uint256"
+												},
+												"typeName": {
+													"id": 36,
+													"name": "uint256",
+													"nodeType": "ElementaryTypeName",
+													"src": "1065:7:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_uint256",
+														"typeString": "uint256"
+													}
+												},
+												"visibility": "internal"
+											},
+											{
+												"constant": false,
+												"id": 39,
+												"mutability": "mutable",
+												"name": "isActive",
+												"nameLocation": "1097:8:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 42,
+												"src": "1092:13:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_bool",
+													"typeString": "bool"
+												},
+												"typeName": {
+													"id": 38,
+													"name": "bool",
+													"nodeType": "ElementaryTypeName",
+													"src": "1092:4:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_bool",
+														"typeString": "bool"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "1028:84:0"
+									},
+									"returnParameters": {
+										"id": 41,
+										"nodeType": "ParameterList",
+										"parameters": [],
+										"src": "1121:0:0"
+									},
+									"scope": 101,
+									"src": "1004:118:0",
+									"stateMutability": "nonpayable",
+									"virtual": false,
+									"visibility": "external"
+								},
+								{
+									"documentation": {
+										"id": 43,
+										"nodeType": "StructuredDocumentation",
+										"src": "1130:194:0",
+										"text": " @dev 批量更新资产数据\n @param assetIds 资产ID数组\n @param newValues 新的资产价值数组\n @param activeStatuses 资产活跃状态数组"
+									},
+									"functionSelector": "105375d6",
+									"id": 55,
+									"implemented": false,
+									"kind": "function",
+									"modifiers": [],
+									"name": "batchUpdateAssetData",
+									"nameLocation": "1339:20:0",
+									"nodeType": "FunctionDefinition",
+									"parameters": {
+										"id": 53,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 46,
+												"mutability": "mutable",
+												"name": "assetIds",
+												"nameLocation": "1389:8:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 55,
+												"src": "1370:27:0",
+												"stateVariable": false,
+												"storageLocation": "calldata",
+												"typeDescriptions": {
+													"typeIdentifier": "t_array$_t_uint256_$dyn_calldata_ptr",
+													"typeString": "uint256[]"
+												},
+												"typeName": {
+													"baseType": {
+														"id": 44,
+														"name": "uint256",
+														"nodeType": "ElementaryTypeName",
+														"src": "1370:7:0",
+														"typeDescriptions": {
+															"typeIdentifier": "t_uint256",
+															"typeString": "uint256"
+														}
+													},
+													"id": 45,
+													"nodeType": "ArrayTypeName",
+													"src": "1370:9:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_array$_t_uint256_$dyn_storage_ptr",
+														"typeString": "uint256[]"
+													}
+												},
+												"visibility": "internal"
+											},
+											{
+												"constant": false,
+												"id": 49,
+												"mutability": "mutable",
+												"name": "newValues",
+												"nameLocation": "1427:9:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 55,
+												"src": "1408:28:0",
+												"stateVariable": false,
+												"storageLocation": "calldata",
+												"typeDescriptions": {
+													"typeIdentifier": "t_array$_t_uint256_$dyn_calldata_ptr",
+													"typeString": "uint256[]"
+												},
+												"typeName": {
+													"baseType": {
+														"id": 47,
+														"name": "uint256",
+														"nodeType": "ElementaryTypeName",
+														"src": "1408:7:0",
+														"typeDescriptions": {
+															"typeIdentifier": "t_uint256",
+															"typeString": "uint256"
+														}
+													},
+													"id": 48,
+													"nodeType": "ArrayTypeName",
+													"src": "1408:9:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_array$_t_uint256_$dyn_storage_ptr",
+														"typeString": "uint256[]"
+													}
+												},
+												"visibility": "internal"
+											},
+											{
+												"constant": false,
+												"id": 52,
+												"mutability": "mutable",
+												"name": "activeStatuses",
+												"nameLocation": "1463:14:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 55,
+												"src": "1447:30:0",
+												"stateVariable": false,
+												"storageLocation": "calldata",
+												"typeDescriptions": {
+													"typeIdentifier": "t_array$_t_bool_$dyn_calldata_ptr",
+													"typeString": "bool[]"
+												},
+												"typeName": {
+													"baseType": {
+														"id": 50,
+														"name": "bool",
+														"nodeType": "ElementaryTypeName",
+														"src": "1447:4:0",
+														"typeDescriptions": {
+															"typeIdentifier": "t_bool",
+															"typeString": "bool"
+														}
+													},
+													"id": 51,
+													"nodeType": "ArrayTypeName",
+													"src": "1447:6:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_array$_t_bool_$dyn_storage_ptr",
+														"typeString": "bool[]"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "1359:125:0"
+									},
+									"returnParameters": {
+										"id": 54,
+										"nodeType": "ParameterList",
+										"parameters": [],
+										"src": "1493:0:0"
+									},
+									"scope": 101,
+									"src": "1330:164:0",
+									"stateMutability": "nonpayable",
+									"virtual": false,
+									"visibility": "external"
+								},
+								{
+									"documentation": {
+										"id": 56,
+										"nodeType": "StructuredDocumentation",
+										"src": "1502:111:0",
+										"text": " @dev 获取资产价值\n @param assetId 资产ID\n @return 资产当前价值"
+									},
+									"functionSelector": "05c12a46",
+									"id": 63,
+									"implemented": false,
+									"kind": "function",
+									"modifiers": [],
+									"name": "getAssetValue",
+									"nameLocation": "1628:13:0",
+									"nodeType": "FunctionDefinition",
+									"parameters": {
+										"id": 59,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 58,
+												"mutability": "mutable",
+												"name": "assetId",
+												"nameLocation": "1650:7:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 63,
+												"src": "1642:15:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint256",
+													"typeString": "uint256"
+												},
+												"typeName": {
+													"id": 57,
+													"name": "uint256",
+													"nodeType": "ElementaryTypeName",
+													"src": "1642:7:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_uint256",
+														"typeString": "uint256"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "1641:17:0"
+									},
+									"returnParameters": {
+										"id": 62,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 61,
+												"mutability": "mutable",
+												"name": "",
+												"nameLocation": "-1:-1:-1",
+												"nodeType": "VariableDeclaration",
+												"scope": 63,
+												"src": "1682:7:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint256",
+													"typeString": "uint256"
+												},
+												"typeName": {
+													"id": 60,
+													"name": "uint256",
+													"nodeType": "ElementaryTypeName",
+													"src": "1682:7:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_uint256",
+														"typeString": "uint256"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "1681:9:0"
+									},
+									"scope": 101,
+									"src": "1619:72:0",
+									"stateMutability": "view",
+									"virtual": false,
+									"visibility": "external"
+								},
+								{
+									"documentation": {
+										"id": 64,
+										"nodeType": "StructuredDocumentation",
+										"src": "1699:111:0",
+										"text": " @dev 获取资产状态\n @param assetId 资产ID\n @return 资产是否活跃"
+									},
+									"functionSelector": "823a65f5",
+									"id": 71,
+									"implemented": false,
+									"kind": "function",
+									"modifiers": [],
+									"name": "getAssetStatus",
+									"nameLocation": "1825:14:0",
+									"nodeType": "FunctionDefinition",
+									"parameters": {
+										"id": 67,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 66,
+												"mutability": "mutable",
+												"name": "assetId",
+												"nameLocation": "1848:7:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 71,
+												"src": "1840:15:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint256",
+													"typeString": "uint256"
+												},
+												"typeName": {
+													"id": 65,
+													"name": "uint256",
+													"nodeType": "ElementaryTypeName",
+													"src": "1840:7:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_uint256",
+														"typeString": "uint256"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "1839:17:0"
+									},
+									"returnParameters": {
+										"id": 70,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 69,
+												"mutability": "mutable",
+												"name": "",
+												"nameLocation": "-1:-1:-1",
+												"nodeType": "VariableDeclaration",
+												"scope": 71,
+												"src": "1880:4:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_bool",
+													"typeString": "bool"
+												},
+												"typeName": {
+													"id": 68,
+													"name": "bool",
+													"nodeType": "ElementaryTypeName",
+													"src": "1880:4:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_bool",
+														"typeString": "bool"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "1879:6:0"
+									},
+									"scope": 101,
+									"src": "1816:70:0",
+									"stateMutability": "view",
+									"virtual": false,
+									"visibility": "external"
+								},
+								{
+									"documentation": {
+										"id": 72,
+										"nodeType": "StructuredDocumentation",
+										"src": "1894:129:0",
+										"text": " @dev 获取完整的资产数据\n @param assetId 资产ID\n @return 完整的资产数据结构"
+									},
+									"functionSelector": "7d1108f5",
+									"id": 80,
+									"implemented": false,
+									"kind": "function",
+									"modifiers": [],
+									"name": "getAssetData",
+									"nameLocation": "2038:12:0",
+									"nodeType": "FunctionDefinition",
+									"parameters": {
+										"id": 75,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 74,
+												"mutability": "mutable",
+												"name": "assetId",
+												"nameLocation": "2059:7:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 80,
+												"src": "2051:15:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint256",
+													"typeString": "uint256"
+												},
+												"typeName": {
+													"id": 73,
+													"name": "uint256",
+													"nodeType": "ElementaryTypeName",
+													"src": "2051:7:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_uint256",
+														"typeString": "uint256"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "2050:17:0"
+									},
+									"returnParameters": {
+										"id": 79,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 78,
+												"mutability": "mutable",
+												"name": "",
+												"nameLocation": "-1:-1:-1",
+												"nodeType": "VariableDeclaration",
+												"scope": 80,
+												"src": "2091:16:0",
+												"stateVariable": false,
+												"storageLocation": "memory",
+												"typeDescriptions": {
+													"typeIdentifier": "t_struct$_AssetData_$12_memory_ptr",
+													"typeString": "struct IOracleData.AssetData"
+												},
+												"typeName": {
+													"id": 77,
+													"nodeType": "UserDefinedTypeName",
+													"pathNode": {
+														"id": 76,
+														"name": "AssetData",
+														"nameLocations": [
+															"2091:9:0"
+														],
+														"nodeType": "IdentifierPath",
+														"referencedDeclaration": 12,
+														"src": "2091:9:0"
+													},
+													"referencedDeclaration": 12,
+													"src": "2091:9:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_struct$_AssetData_$12_storage_ptr",
+														"typeString": "struct IOracleData.AssetData"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "2090:18:0"
+									},
+									"scope": 101,
+									"src": "2029:80:0",
+									"stateMutability": "view",
+									"virtual": false,
+									"visibility": "external"
+								},
+								{
+									"documentation": {
+										"id": 81,
+										"nodeType": "StructuredDocumentation",
+										"src": "2117:144:0",
+										"text": " @dev 检查地址是否为授权预言机\n @param oracle 要检查的地址\n @return 是否为授权预言机"
+									},
+									"functionSelector": "bfe609da",
+									"id": 88,
+									"implemented": false,
+									"kind": "function",
+									"modifiers": [],
+									"name": "isAuthorizedOracle",
+									"nameLocation": "2276:18:0",
+									"nodeType": "FunctionDefinition",
+									"parameters": {
+										"id": 84,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 83,
+												"mutability": "mutable",
+												"name": "oracle",
+												"nameLocation": "2303:6:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 88,
+												"src": "2295:14:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_address",
+													"typeString": "address"
+												},
+												"typeName": {
+													"id": 82,
+													"name": "address",
+													"nodeType": "ElementaryTypeName",
+													"src": "2295:7:0",
+													"stateMutability": "nonpayable",
+													"typeDescriptions": {
+														"typeIdentifier": "t_address",
+														"typeString": "address"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "2294:16:0"
+									},
+									"returnParameters": {
+										"id": 87,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 86,
+												"mutability": "mutable",
+												"name": "",
+												"nameLocation": "-1:-1:-1",
+												"nodeType": "VariableDeclaration",
+												"scope": 88,
+												"src": "2334:4:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_bool",
+													"typeString": "bool"
+												},
+												"typeName": {
+													"id": 85,
+													"name": "bool",
+													"nodeType": "ElementaryTypeName",
+													"src": "2334:4:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_bool",
+														"typeString": "bool"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "2333:6:0"
+									},
+									"scope": 101,
+									"src": "2267:73:0",
+									"stateMutability": "view",
+									"virtual": false,
+									"visibility": "external"
+								},
+								{
+									"documentation": {
+										"id": 89,
+										"nodeType": "StructuredDocumentation",
+										"src": "2348:97:0",
+										"text": " @dev 添加授权预言机\n @param oracle 要授权的预言机地址"
+									},
+									"functionSelector": "a37202a8",
+									"id": 94,
+									"implemented": false,
+									"kind": "function",
+									"modifiers": [],
+									"name": "addAuthorizedOracle",
+									"nameLocation": "2460:19:0",
+									"nodeType": "FunctionDefinition",
+									"parameters": {
+										"id": 92,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 91,
+												"mutability": "mutable",
+												"name": "oracle",
+												"nameLocation": "2488:6:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 94,
+												"src": "2480:14:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_address",
+													"typeString": "address"
+												},
+												"typeName": {
+													"id": 90,
+													"name": "address",
+													"nodeType": "ElementaryTypeName",
+													"src": "2480:7:0",
+													"stateMutability": "nonpayable",
+													"typeDescriptions": {
+														"typeIdentifier": "t_address",
+														"typeString": "address"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "2479:16:0"
+									},
+									"returnParameters": {
+										"id": 93,
+										"nodeType": "ParameterList",
+										"parameters": [],
+										"src": "2504:0:0"
+									},
+									"scope": 101,
+									"src": "2451:54:0",
+									"stateMutability": "nonpayable",
+									"virtual": false,
+									"visibility": "external"
+								},
+								{
+									"documentation": {
+										"id": 95,
+										"nodeType": "StructuredDocumentation",
+										"src": "2513:97:0",
+										"text": " @dev 移除授权预言机\n @param oracle 要移除的预言机地址"
+									},
+									"functionSelector": "88205b57",
+									"id": 100,
+									"implemented": false,
+									"kind": "function",
+									"modifiers": [],
+									"name": "removeAuthorizedOracle",
+									"nameLocation": "2625:22:0",
+									"nodeType": "FunctionDefinition",
+									"parameters": {
+										"id": 98,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 97,
+												"mutability": "mutable",
+												"name": "oracle",
+												"nameLocation": "2656:6:0",
+												"nodeType": "VariableDeclaration",
+												"scope": 100,
+												"src": "2648:14:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_address",
+													"typeString": "address"
+												},
+												"typeName": {
+													"id": 96,
+													"name": "address",
+													"nodeType": "ElementaryTypeName",
+													"src": "2648:7:0",
+													"stateMutability": "nonpayable",
+													"typeDescriptions": {
+														"typeIdentifier": "t_address",
+														"typeString": "address"
+													}
+												},
+												"visibility": "internal"
+											}
+										],
+										"src": "2647:16:0"
+									},
+									"returnParameters": {
+										"id": 99,
+										"nodeType": "ParameterList",
+										"parameters": [],
+										"src": "2672:0:0"
+									},
+									"scope": 101,
+									"src": "2616:57:0",
+									"stateMutability": "nonpayable",
+									"virtual": false,
+									"visibility": "external"
+								}
+							],
+							"scope": 102,
+							"src": "187:2489:0",
+							"usedErrors": [],
+							"usedEvents": [
+								23,
+								32
+							]
+						}
+					],
+					"src": "33:2643:0"
+				},
+				"id": 0
+			}
+		}
+	}
+}

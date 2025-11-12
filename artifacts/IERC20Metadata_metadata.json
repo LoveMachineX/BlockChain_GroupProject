@@ -1,0 +1,314 @@
+{
+	"compiler": {
+		"version": "0.8.30+commit.73712a01"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "owner",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "spender",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "value",
+						"type": "uint256"
+					}
+				],
+				"name": "Approval",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "from",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "to",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "value",
+						"type": "uint256"
+					}
+				],
+				"name": "Transfer",
+				"type": "event"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "owner",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "spender",
+						"type": "address"
+					}
+				],
+				"name": "allowance",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "spender",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "approve",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "account",
+						"type": "address"
+					}
+				],
+				"name": "balanceOf",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "decimals",
+				"outputs": [
+					{
+						"internalType": "uint8",
+						"name": "",
+						"type": "uint8"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "name",
+				"outputs": [
+					{
+						"internalType": "string",
+						"name": "",
+						"type": "string"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "symbol",
+				"outputs": [
+					{
+						"internalType": "string",
+						"name": "",
+						"type": "string"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "totalSupply",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "to",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "transfer",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "from",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "to",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "transferFrom",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"details": "ERC20通证的可选元数据接口 遵循EIP-20标准扩展",
+			"events": {
+				"Approval(address,address,uint256)": {
+					"details": "当`spender`获得`owner`的通证授权时触发 `value`是新的授权额度"
+				},
+				"Transfer(address,address,uint256)": {
+					"details": "当通证从`from`账户转移到`to`账户时触发"
+				}
+			},
+			"kind": "dev",
+			"methods": {
+				"allowance(address,address)": {
+					"details": "返回`spender`代表`owner`花费的通证剩余额度 默认值为0 当调用 {approve} 或 {transferFrom} 时此值会改变"
+				},
+				"approve(address,uint256)": {
+					"details": "将`amount`通证授权给`spender`使用 返回一个布尔值表示操作是否成功 触发 {Approval} 事件"
+				},
+				"balanceOf(address)": {
+					"details": "返回`account`账户持有的通证数量"
+				},
+				"decimals()": {
+					"details": "返回通证使用的小数位数"
+				},
+				"name()": {
+					"details": "返回通证的名称"
+				},
+				"symbol()": {
+					"details": "返回通证的符号"
+				},
+				"totalSupply()": {
+					"details": "返回通证的总供应量"
+				},
+				"transfer(address,uint256)": {
+					"details": "将`amount`通证从调用者账户转移到`to`账户 返回一个布尔值表示操作是否成功 触发 {Transfer} 事件"
+				},
+				"transferFrom(address,address,uint256)": {
+					"details": "使用授权机制从`from`账户转移`amount`通证到`to`账户 然后从调用者的授权额度中扣除`amount` 返回一个布尔值表示操作是否成功 触发 {Transfer} 事件"
+				}
+			},
+			"title": "IERC20Metadata",
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"contracts/interfaces/IERC20Metadata.sol": "IERC20Metadata"
+		},
+		"evmVersion": "prague",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"contracts/interfaces/IERC20.sol": {
+			"keccak256": "0x40e108373df9c4de284a2a484bb0013fc8cd8c36c6109ab6618c5ad7229fc9cc",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://65de327cf43243ef170d63b33c9297f14f00178a458014b9c1a83fd824b94df3",
+				"dweb:/ipfs/QmNs5bNnbmK8QL8C9QSfkmjJT2iawsTQ8yHCwSPFKZtQjh"
+			]
+		},
+		"contracts/interfaces/IERC20Metadata.sol": {
+			"keccak256": "0x4c5898d55076afcfd3fa13f767aa97d80e9e9eb4b86f1561d96518430b14a466",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://872da6a2d46497c646e5acc982ee1eb238bcd99c82cb9e5cd0a4f5ac16f821d2",
+				"dweb:/ipfs/QmTFmVmZrNUs8Df6Y5mUPeRQhCojn4nD2Pn6kbngs9hvC7"
+			]
+		}
+	},
+	"version": 1
+}

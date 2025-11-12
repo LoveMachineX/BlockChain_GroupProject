@@ -1,0 +1,299 @@
+{
+	"deploy": {
+		"VM:-": {
+			"linkReferences": {},
+			"autoDeployLib": true
+		},
+		"main:1": {
+			"linkReferences": {},
+			"autoDeployLib": true
+		},
+		"ropsten:3": {
+			"linkReferences": {},
+			"autoDeployLib": true
+		},
+		"rinkeby:4": {
+			"linkReferences": {},
+			"autoDeployLib": true
+		},
+		"kovan:42": {
+			"linkReferences": {},
+			"autoDeployLib": true
+		},
+		"goerli:5": {
+			"linkReferences": {},
+			"autoDeployLib": true
+		},
+		"Custom": {
+			"linkReferences": {},
+			"autoDeployLib": true
+		}
+	},
+	"data": {
+		"bytecode": {
+			"functionDebugData": {},
+			"generatedSources": [],
+			"linkReferences": {},
+			"object": "",
+			"opcodes": "",
+			"sourceMap": ""
+		},
+		"deployedBytecode": {
+			"functionDebugData": {},
+			"generatedSources": [],
+			"immutableReferences": {},
+			"linkReferences": {},
+			"object": "",
+			"opcodes": "",
+			"sourceMap": ""
+		},
+		"gasEstimates": null,
+		"methodIdentifiers": {
+			"deployProtocol(string,string,uint256)": "e2f38762",
+			"getLatestProtocol(address)": "f936a691",
+			"getUserProtocolCount(address)": "7904edd0",
+			"getUserProtocols(address)": "52d09920",
+			"isProtocolComponent(address)": "c4779b67"
+		}
+	},
+	"abi": [
+		{
+			"anonymous": false,
+			"inputs": [
+				{
+					"indexed": true,
+					"internalType": "address",
+					"name": "owner",
+					"type": "address"
+				},
+				{
+					"indexed": false,
+					"internalType": "address",
+					"name": "registry",
+					"type": "address"
+				},
+				{
+					"indexed": false,
+					"internalType": "address",
+					"name": "oracleData",
+					"type": "address"
+				},
+				{
+					"indexed": false,
+					"internalType": "address",
+					"name": "assetToken",
+					"type": "address"
+				},
+				{
+					"indexed": false,
+					"internalType": "string",
+					"name": "tokenName",
+					"type": "string"
+				},
+				{
+					"indexed": false,
+					"internalType": "string",
+					"name": "tokenSymbol",
+					"type": "string"
+				},
+				{
+					"indexed": false,
+					"internalType": "uint256",
+					"name": "collateralRatio",
+					"type": "uint256"
+				}
+			],
+			"name": "ProtocolDeployed",
+			"type": "event"
+		},
+		{
+			"inputs": [
+				{
+					"internalType": "string",
+					"name": "tokenName",
+					"type": "string"
+				},
+				{
+					"internalType": "string",
+					"name": "tokenSymbol",
+					"type": "string"
+				},
+				{
+					"internalType": "uint256",
+					"name": "collateralRatio",
+					"type": "uint256"
+				}
+			],
+			"name": "deployProtocol",
+			"outputs": [
+				{
+					"internalType": "address",
+					"name": "registry",
+					"type": "address"
+				},
+				{
+					"internalType": "address",
+					"name": "oracleData",
+					"type": "address"
+				},
+				{
+					"internalType": "address",
+					"name": "assetToken",
+					"type": "address"
+				}
+			],
+			"stateMutability": "nonpayable",
+			"type": "function"
+		},
+		{
+			"inputs": [
+				{
+					"internalType": "address",
+					"name": "user",
+					"type": "address"
+				}
+			],
+			"name": "getLatestProtocol",
+			"outputs": [
+				{
+					"components": [
+						{
+							"internalType": "address",
+							"name": "registry",
+							"type": "address"
+						},
+						{
+							"internalType": "address",
+							"name": "oracleData",
+							"type": "address"
+						},
+						{
+							"internalType": "address",
+							"name": "assetToken",
+							"type": "address"
+						},
+						{
+							"internalType": "address",
+							"name": "owner",
+							"type": "address"
+						},
+						{
+							"internalType": "uint256",
+							"name": "deployedAt",
+							"type": "uint256"
+						},
+						{
+							"internalType": "string",
+							"name": "tokenName",
+							"type": "string"
+						},
+						{
+							"internalType": "string",
+							"name": "tokenSymbol",
+							"type": "string"
+						}
+					],
+					"internalType": "struct ITABFactory.DeployedProtocol",
+					"name": "",
+					"type": "tuple"
+				}
+			],
+			"stateMutability": "view",
+			"type": "function"
+		},
+		{
+			"inputs": [
+				{
+					"internalType": "address",
+					"name": "user",
+					"type": "address"
+				}
+			],
+			"name": "getUserProtocolCount",
+			"outputs": [
+				{
+					"internalType": "uint256",
+					"name": "",
+					"type": "uint256"
+				}
+			],
+			"stateMutability": "view",
+			"type": "function"
+		},
+		{
+			"inputs": [
+				{
+					"internalType": "address",
+					"name": "user",
+					"type": "address"
+				}
+			],
+			"name": "getUserProtocols",
+			"outputs": [
+				{
+					"components": [
+						{
+							"internalType": "address",
+							"name": "registry",
+							"type": "address"
+						},
+						{
+							"internalType": "address",
+							"name": "oracleData",
+							"type": "address"
+						},
+						{
+							"internalType": "address",
+							"name": "assetToken",
+							"type": "address"
+						},
+						{
+							"internalType": "address",
+							"name": "owner",
+							"type": "address"
+						},
+						{
+							"internalType": "uint256",
+							"name": "deployedAt",
+							"type": "uint256"
+						},
+						{
+							"internalType": "string",
+							"name": "tokenName",
+							"type": "string"
+						},
+						{
+							"internalType": "string",
+							"name": "tokenSymbol",
+							"type": "string"
+						}
+					],
+					"internalType": "struct ITABFactory.DeployedProtocol[]",
+					"name": "",
+					"type": "tuple[]"
+				}
+			],
+			"stateMutability": "view",
+			"type": "function"
+		},
+		{
+			"inputs": [
+				{
+					"internalType": "address",
+					"name": "component",
+					"type": "address"
+				}
+			],
+			"name": "isProtocolComponent",
+			"outputs": [
+				{
+					"internalType": "bool",
+					"name": "",
+					"type": "bool"
+				}
+			],
+			"stateMutability": "view",
+			"type": "function"
+		}
+	]
+}
