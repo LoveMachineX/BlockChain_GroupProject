@@ -1,28 +1,18 @@
-REMIX DEFAULT WORKSPACE
+这套合约通过清晰的流程，实现了资产从注册到金融化的全过程：
 
-Remix default workspace is present when:
-i. Remix loads for the very first time 
-ii. A new workspace is created with 'Default' template
-iii. There are no files existing in the File Explorer
+资产注册与估值：首先，通过 TABFactory 或直接向 TABRegistry 发起交易，将经过链下认证的资产（如房产）信息（初始价值、法律文件哈希）注册到链上，并铸造一个代表该资产所有权的 NFT。随后，由被授权的预言机（通过 OracleData 合约管理）将资产的最新估值等关键数据提交到链上。
 
-This workspace contains 3 directories:
+资产通证化：资产所有权NFT的持有者，可以将NFT存入 AssetToken 合约中，作为抵押品来铸造出与该资产价值锚定的ERC-20稳定币（例如你部署时设定的 rwaUSD）。铸造数量会受到抵押率的严格控制，例如，价值100万美元的资产，在40%的抵押率下，最多可铸造40万个稳定币。
 
-1. 'contracts': Holds three contracts with increasing levels of complexity.
-2. 'scripts': Contains four typescript files to deploy a contract. It is explained below.
-3. 'tests': Contains one Solidity test file for 'Ballot' contract & one JS test file for 'Storage' contract.
+金融活动与风险控制：铸造出的稳定币可以自由地用于各种DeFi活动，例如参与借贷、提供流动性等。同时，预言机会持续监控并更新链下资产的价值。如果资产价值下跌导致抵押率低于清算阈值，任何用户都可以触发清算程序，拍卖抵押的资产NFT，以确保系统的偿付能力。
 
-SCRIPTS
 
-The 'scripts' folder has four typescript files which help to deploy the 'Storage' contract using 'web3.js' and 'ethers.js' libraries.
+这套合约的设计体现了几个关键的价值主张：
 
-For the deployment of any other contract, just update the contract name from 'Storage' to the desired contract and provide constructor arguments accordingly 
-in the file `deploy_with_ethers.ts` or  `deploy_with_web3.ts`
+释放非流动性资产价值：通过将房地产、应收账款等难以快速变现的资产通证化，让它们也能参与到高效的DeFi金融活动中，极大地提升了资本的流动性。
 
-In the 'tests' folder there is a script containing Mocha-Chai unit tests for 'Storage' contract.
+透明与可信：资产的注册、估值（通过授权预言机）和抵押状态都在链上公开可查，减少了信息不透明带来的风险。
 
-To run a script, right click on file name in the file explorer and click 'Run'. Remember, Solidity file must already be compiled.
-Output from script will appear in remix terminal.
+** Composability（可组合性）：协议最终铸造出的是标准的ERC-20通证，这意味着它可以像其他任何DeFi通证一样，无缝接入现有的DeFi生态（如Aave、Uniswap等），创造出更复杂的金融产品**。
 
-Please note, require/import is supported in a limited manner for Remix supported modules.
-For now, modules supported by Remix are ethers, web3, swarmgw, chai, multihashes, remix and hardhat only for hardhat.ethers object/plugin.
-For unsupported modules, an error like this will be thrown: '<module_name> module require is not supported by Remix IDE' will be shown.
+基于以上功能，该协议可以应用于房地产融资、艺术品或贵金属等高价资产的碎片化投资、基于应收账款的借贷等多个场景。
